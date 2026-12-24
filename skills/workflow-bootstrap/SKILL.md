@@ -1,6 +1,6 @@
 ---
 name: workflow-bootstrap
-description: Plan or resume delivery, choose direct, team or review-only work, and route decisions, evidence and document updates.
+description: Plan or resume delivery, check issue readiness, choose direct, team or review-only work, and route decisions, evidence and document updates.
 license: MIT
 ---
 
@@ -18,11 +18,29 @@ Keep the problem, goal, decision, boundaries and observable acceptance in the [i
 
 - **Mechanical edit:** use focused fact or patch checks. Incidental chores need no separate issue. If they belong to one, record relevant progress there.
 - **Settled behavior:** cite the existing contract for a bug; do not rewrite it. Decide how to prove normal and important failure cases at the promised boundaries. A missing runner is work, not evidence.
-- **Unsettled guarantee:** describe options and consequences and obtain the owner's decision before dependent work. Probe external assumptions only when authorized, using the smallest read-only check. Reconfirm only changed decisions. Leave local implementation choices with the writer.
+- **Unsettled guarantee:** follow the [readiness check](#check-issue-readiness) before dependent work. Reconfirm only changed decisions.
 
 Use [product requirements](../prd-writing/SKILL.md) for product scope or value, [behavior contracts](../spec-writing/SKILL.md) for observable rules and [design](../design-writing/SKILL.md) for mechanisms. Link a versioned proposal only when it needs detailed review. Keep the issue authoritative for scope and approval.
 
 For a settled choice that constrains later work or is costly to reverse and whose rationale is not obvious, the main agent records an [ADR](../domain-modeling/SKILL.md#adr-candidates) with the delivery. A confirmed replacement always gets a new record. Link the real decision; do not invent rationale or request a second approval for recording it.
+
+## Check issue readiness
+
+Check each tracked outcome before starting or resuming implementation and when new evidence casts doubt on it. Apply this **Definition of Ready** to the latest issue and its sources:
+
+- What problem matters, and what result would solve it?
+- What is in and out of scope? How should key cases, including important failures, behave?
+- Has the owner settled consequential choices? What observable result would demonstrate completion?
+
+Judge substance, not filled fields. A trigger, observed bug and applicable Spec clause may suffice. Leave local implementation choices to the writer.
+
+Use these judgments internally, not as required labels, scores or tracker transitions:
+
+- **Needs Refinement:** A missing fact, conflict or open choice could change the result or how to judge it. Pause dependent work and use [issue-refinement](../issue-refinement/SKILL.md). Skip that skill for settled work.
+- **Ready:** The outcome is clear but implementation is not authorized. For refinement alone, return the updated issue or draft and stop.
+- **Ready to Implement:** The outcome is clear and covered by an implementation request. Proceed under the execution rules without asking again. If scope expands, confirm the addition before acting on it.
+
+While a decision is pending, proceed only with independently verifiable outcomes that are ready, authorized and unaffected by the answer. Keep blocked outcomes visible; partial delivery does not complete the issue.
 
 ## Choose the execution mode
 

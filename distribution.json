@@ -1,7 +1,7 @@
 {
   "name": "agent-coding-workflow",
   "repository": "https://github.com/VincentFF/agent-coding-workflow",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "entry": "INSTALL.md",
   "install": {
     "skillsRoot": ".agents/skills",
@@ -28,6 +28,7 @@
   },
   "skills": [
     "workflow-bootstrap",
+    "issue-refinement",
     "agent-workflow",
     "prd-writing",
     "spec-writing",

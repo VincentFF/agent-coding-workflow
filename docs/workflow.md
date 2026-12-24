@@ -6,7 +6,9 @@ Start with [workflow-bootstrap](../skills/workflow-bootstrap/SKILL.md). Check th
 
 For a feature or bug fix, find the matching issue first. Reuse it or, if none exists, create one under the project's rules and permissions. When starting or resuming work, check the latest issue body, acceptance criteria, and linked task status. If required issue access is missing, provide a draft and report the blocker. Do not start dependent work from a chat summary.
 
-For a bug covered by an existing contract, cite the relevant clause and state the trigger, actual result, and expected result. If a consequential behavior is undecided, explain the options and their consequences. Wait for the owner's decision before starting work that depends on it. Leave local implementation choices to the implementer.
+An issue can start as a question. Before implementing, [check readiness](../skills/workflow-bootstrap/SKILL.md#check-issue-readiness) for each outcome. A bug report with the trigger, actual result and relevant Spec clause can be enough. If you would have to guess what counts as success, [refine the issue](../skills/issue-refinement/SKILL.md) rather than filling in assumptions.
+
+For example, if Markdown export is approved and independently testable but PDF support is undecided, an implementation request covering Markdown lets you proceed with it. Keep PDF open, not silently excluded. A request just to clarify the issue authorizes no implementation. Apply the same distinction if a gap surfaces during development or review.
 
 | Question | Where to record the answer |
 | --- | --- |

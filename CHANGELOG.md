@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — Issue refinement
+
+- Added the [readiness check](skills/workflow-bootstrap/SKILL.md#check-issue-readiness) and the on-demand `issue-refinement` skill. Readiness applies to each outcome, including gaps discovered during implementation. It does not grant permission or require new tracker states.
+- New installations include 18 skills. Adopt the new skill and its entry and recovery rules together from the same pin. The optional issue template allows open questions; existing projects need no template or tracker migration.
 
 - All repository documentation, examples, and installation templates are now in English. New installations use English for the managed `AGENTS.md` block and the initial project profile. Adopting projects still choose their own documentation language.
 - Existing installations remain pinned. Use the original commit and options to verify an installation. The installer does not replace an existing entry block or translate a customized profile in place.
