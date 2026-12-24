@@ -2,7 +2,6 @@
 name: oracle
 description: "Analyze assigned design questions, contract conflicts, and review disputes read-only; return evidence-based recommendations."
 color: purple
-thoughtLevel: xhigh
 tools: [Read, Bash]
 ---
 

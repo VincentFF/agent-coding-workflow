@@ -8,7 +8,7 @@ license: MIT
 
 Align concepts and record consequential decisions. A Glossary is not a container for Spec, Design, or tasks. Merely using existing terminology does not require starting a modeling process.
 
-This is the domain/decision specialist selected by [design-writing](../design-writing/SKILL.md). That entry point owns design routing and document maintenance; this skill owns concept clarification and Glossary/ADR methods. Explicit standalone modeling or ADR requests may use this skill directly.
+This is the domain/decision specialist selected by [design-writing](../design-writing/SKILL.md). That entry point owns design routing and document maintenance; this skill owns concept clarification and Glossary/ADR methods. The delivery workflow can also call the ADR method directly; no separate design exercise is required.
 
 ## Clarify Concepts
 
@@ -20,14 +20,14 @@ After canonical names are confirmed, record them briefly using the [Glossary for
 
 ## ADR Candidates
 
-By default, propose an ADR only for an actual decision with all these properties: difficult to reverse, confusing to future readers without context, and made after considering reasonable alternatives. Follow project rules for mandatory decision records; do not create ADRs for other implementation details merely to increase their number.
+Apply the [workflow decision trigger](../workflow-bootstrap/SKILL.md#decide-in-the-issue) to actual choices, not inferred intent. Check whether an existing ADR already explains the same choice. Link it rather than writing another. If the source shows the outcome but not the rationale, do not invent rejected alternatives or backfill approval.
 
-Context, decision, and rationale usually fit in one paragraph. Use the [ADR format](references/adr-format.md) to add genuinely useful alternatives, non-obvious consequences, or supersession relationships. When reopening an existing ADR, state the conflict and obtain approval for the replacement under the document contract; reuse a replacement decision already approved. Preserve the original rationale.
+Context, decision, and rationale usually fit in one paragraph. Use the [ADR format](references/adr-format.md) to add genuinely useful alternatives, non-obvious consequences, or supersession relationships. When reopening an existing ADR, state the conflict and obtain approval for the replacement in the issue; reuse a replacement decision already approved. Preserve the original rationale.
 
 ## Write Responsibilities
 
-For discussion-only requests, return recommendations without automatically writing long-term documents. During change-planning, record confirmed terminology changes and ADR candidates in the Change. During agent-workflow closeout, the main agent persists delivered changes under the [document contract](../change-planning/references/document-contract.md).
+For discussion-only requests, recommend rather than write. During authorized delivery the main agent writes a qualifying ADR with the decision; implementers and reviewers can flag one in their handoff.
 
 When the user explicitly requests standalone Glossary/ADR creation or revision, the main agent may write within the authorized scope, recording only actual agreement. Approval of a technical decision does not mean its capability has been delivered; do not misrepresent it as implemented in the current Design.
 
-Implementers/code-reviewers may read this reference without gaining permission to edit contracts or long-term documents. See [sources](../agent-workflow/references/sources.md).
+Implementers/reviewers may read this reference without gaining permission to edit contracts or long-term documents. See [sources](../agent-workflow/references/sources.md).

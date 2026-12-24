@@ -1,6 +1,6 @@
 # Execution Handoff
 
-This reference owns handoff, evidence and recovery details. The workflow owns progression; tdd, code-review and writing skills own their specialist methods. Use existing Change tasks and runtime handoffs rather than extra ledgers.
+This reference owns handoff, evidence and recovery details. The workflow owns progression; tdd, code-review and writing skills own their specialist methods. Use the issue and runtime handoffs rather than extra ledgers.
 
 ## Skill Paths
 
@@ -20,20 +20,20 @@ Provide only what the assigned task needs:
 
 - Goal, completion conditions, dependencies and required validation.
 - Repo/worktree, fixed delivery baseline, allowed write scope and current write owner.
-- Change entry, applicable target Spec/PRD/Design and relevant current/source clauses, with approval basis.
+- Issue link, decision and acceptance criteria for tracked work, applicable proposed contract/PRD/Design and relevant current/source clauses, with approval basis.
 - Absolute tdd path, necessary code pointers and existing evidence location.
 
 Return implemented outcomes, changed scope, actual commands/results, proof limits and unresolved gaps. Detailed red/green evidence stays in runtime artifacts. Local choices are the implementer's; consequential contract changes return to the main agent.
 
 ## Code-reviewer
 
-Provide the approved materials and preserved current guarantees, fixed comparison baseline, final candidate and complete changed scope (including commits, uncommitted changes and relevant untracked files). Include implementer evidence as claims, specific doubts and the absolute code-review path, plus conditional writing-skill paths. Identify target contracts versus final main-document merge diffs.
+Provide the original issue and approval sources for tracked work, applicable contracts and preserved current guarantees, fixed comparison baseline, final candidate and complete changed scope (including commits, uncommitted changes and relevant untracked files). Include implementer evidence as claims, specific doubts and the absolute code-review path, plus conditional writing-skill paths. Identify target contracts versus final main-document merge diffs.
 
 The code-reviewer returns findings with sources and evidence, separate Spec/Standards conclusions under code-review, and pending closeout obligations. Continuation sends affected diffs, original unresolved findings and new evidence; it does not erase the baseline-to-candidate review scope. Passing review does not establish main-agent acceptance.
 
 ## Validation Responsibilities
 
-Assign required checks in the Change acceptance section and handoff. Explicit project and delivery commitments take precedence; each required check has an owner and result before acceptance.
+Assign each required check against the issue's acceptance criteria (or the explicit scope of an incidental chore). In direct execution the main agent owns development proof and final validation. Explicit project and delivery commitments take precedence; each required check has an owner and result before acceptance.
 
 | Role | Responsibility |
 | --- | --- |
@@ -45,7 +45,9 @@ Evidence must answer: which candidate was checked, what actually ran and resulte
 
 Changed implementation invalidates affected behavior checks and review. Changed tests/runners/dependencies/build/environment inputs require reassessing coverage and rerunning affected proof. Faithful document merging needs source/meaning comparison, affected-reference/patch inspection and focused review of final merge diffs; it does not require unrelated implementation reruns unless consumed inputs or semantics changed. With uncertain impact or doubtful evidence, expand validation to resolve the actual concern. Retained results keep their original candidate labels rather than pretending to be new runs.
 
-Use an optional candidate-identity helper only if existing records cannot establish actual content identity/comparison; see [candidate evidence](candidate-evidence.md). This is not a default step or acceptance gate. No cap or quota reduces required checks, and no role repeats full validation solely to demonstrate activity.
+Check cheap environment and fixture prerequisites before expensive runs; sequence competing resource-heavy checks. Never weaken behavioral deadlines to fit a runner timeout. Investigate reported baseline failures, establish their scope and cause, and keep them visible without automatically expanding task scope.
+
+No quota reduces required checks. No role repeats full validation solely to demonstrate activity.
 
 ## Issues and Recovery
 
@@ -53,11 +55,12 @@ Use an optional candidate-identity helper only if existing records cannot establ
 | --- | --- |
 | Settled requirement violated | Send a defect to implementer; validate and review the repair |
 | Product goal/scope/tradeoff is missing | Coordinate the necessary product clarification without reopening settled requirements |
-| Target behavior is incomplete or conflicting | Coordinate the affected target Spec and required approval before dependent implementation |
+| Target behavior is incomplete or conflicting | Resolve the issue decision and obtain required approval before dependent implementation |
 | Consequential structure must change | Coordinate the affected design and required decision |
 | Local implementation choice | Leave it with implementer |
-| Delivery/acceptance scope changes | Revise the affected approved materials and confirm actual scope; never hide partial delivery |
+| Delivery/acceptance scope changes | Update the issue decision and confirm affected scope; never hide partial delivery |
 | No useful next hypothesis, or a dispute needs a user decision | Preserve attempts/evidence and report the specific decision/blocker; new evidence may justify continuation |
+| Required check failed or unavailable | Keep acceptance blocked, report actual result and owner, and resolve or obtain an authorized exception |
 | Agent, tool or isolation failure | Preserve work and partial results, report the failed action and use only recovery methods already authorized; no silent role/model/method substitution |
 
 Do not infer failure from a healthy long-running check. Keep configured roles/models/permissions; publishing and destructive cleanup remain separately authorized. Preserve evidence through review, acceptance and recovery, and redact sensitive values.

@@ -28,7 +28,7 @@ This is the structural-analysis specialist selected by [design-writing](../desig
 2. State what each module owns and excludes, who owns data and state, and which dependencies are allowed or forbidden. Choose available static checks for mechanical dependency constraints; leave responsibility assessment to independent review.
 3. Describe key interfaces, errors, ordering, and side effects. Test through existing interfaces that expose the complete target behavior. Do not expose private state or invent extensive abstractions for testing.
 4. Record necessary key interactions and failure handling. Use brief input/output, state-machine, or type snippets when more precise than prose; do not copy demonstrations or full file trees.
-5. Propose design differences and tradeoffs. Refer consequential new or changed boundaries under the [document contract](../change-planning/references/document-contract.md); reuse existing approval without asking again. Private functions and local algorithms remain implementation choices. Reading this reference does not authorize an implementer to redraw approved modules or shared interfaces.
+5. Propose design differences and tradeoffs. Refer consequential new or changed boundaries under the [workflow entry](../workflow-bootstrap/SKILL.md); reuse existing approval without asking again. Private functions and local algorithms remain implementation choices. Reading this reference does not authorize an implementer to redraw approved modules or shared interfaces.
 
 ## Structural Judgment
 
@@ -39,4 +39,4 @@ This is the structural-analysis specialist selected by [design-writing](../desig
 
 For dependency isolation or merging shallow modules, read [dependencies and testing](references/dependencies.md). When the user needs comparison of substantially different interfaces, read [alternative comparison](references/alternatives.md); do not start multiple agents by default.
 
-Return structural findings to the calling design-writing step without restarting it. For standalone work that needs document creation or synchronization, use [design-writing](../design-writing/SKILL.md)'s document steps under the document contract. See [sources](../agent-workflow/references/sources.md).
+Return structural findings to the calling design-writing step without restarting it. For standalone work that needs document creation or synchronization, use [design-writing](../design-writing/SKILL.md)'s document steps. See [sources](../agent-workflow/references/sources.md).

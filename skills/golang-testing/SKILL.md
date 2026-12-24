@@ -1,6 +1,6 @@
 ---
 name: golang-testing
-description: Select minimal effective Go testing methods: subtests, test cleanup, HTTP testing, fakes, golden files, fuzzing, benchmarks, and coverage diagnostics.
+description: Select minimal effective Go testing methods including subtests, test cleanup, HTTP testing, fakes, golden files, fuzzing, benchmarks, and coverage diagnostics.
 license: MIT
 ---
 

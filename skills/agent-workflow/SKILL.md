@@ -1,58 +1,60 @@
 ---
 name: agent-workflow
-description: Execute approved Change materials through implementation, independent code-reviewer review, long-term document merging and final acceptance.
+description: Execute an issue decision through implementation, independent review, long-term document merging and final acceptance.
 disable-model-invocation: true
 license: MIT
 ---
 
 # Agent Workflow
 
-Execute the approved delivery without replanning settled decisions. The main agent owns coordination, user communication and acceptance; `implementer` owns assigned implementation and `code-reviewer` independently reviews it. Use those exact project role names. Discussion or editing this skill does not authorize team execution. Start subagents only when the user requests this team workflow/multiple agents or applicable project rules require delegation. Ordinary authorized small edits can proceed outside the team workflow; once entered, independent code-reviewer review is required.
+Follow the [execution mode](../workflow-bootstrap/SKILL.md#choose-the-execution-mode) selected by the main agent. For review only, use the reviewer controls and [code-review](../code-review/SKILL.md) on the existing candidate. For team execution, deliver the approved scope without replanning settled decisions.
 
-## 1. Confirm the Execution Scope
+- **Main agent** owns coordination, authorization interpretation, user communication, long-term document synchronization, final validation assignment, and acceptance.
+- **`implementer`** owns assigned implementation and development proof under [tdd](../tdd/SKILL.md).
+- **`code-reviewer`** independently reviews the stable candidate under [code-review](../code-review/SKILL.md).
+- **`oracle`** is used only for a defined technical question, not as a routine stage.
 
-Read the [document contract](../change-planning/references/document-contract.md), Change entry and applicable approved materials. Start with `change.md` for directory packages; legacy single-file Changes remain valid. Identify the target Spec or adopted target clauses, relevant PRD/Design, preserved current guarantees, actual approval and prerequisite availability. Read necessary original sources, not every document merely because it is in the directory.
+Reading or editing this skill does not itself authorize delegation.
 
-The target Spec governs this delivery; the application Spec describes the current baseline. Their approved differences are intentional until delivered. Resolve consequential gaps through the response paths in [execution handoff](references/execution.md#issues-and-recovery); do not repeat a complete planning cycle or ask again about consistent existing approval.
+## Entry
 
-Complete when scope, material authority, dependencies and authorized operations are clear.
+Read the project intake, issue body (when tracked), acceptance criteria, actual approval and relevant current Spec, Design or ADR sections. Identify the changed and preserved guarantees and prerequisites. Do not infer authorization from an issue's existence. Apply [execution handoff](references/execution.md) for skill paths, context isolation, evidence and recovery. For review only, skip implementation, document edits and acceptance; send the stable candidate to the reviewer and return its findings.
 
-## 2. Organize Implementation
+## Implement and Review
 
-Use [execution handoff](references/execution.md) for role handoffs, validation responsibility and recovery. Resolve original skill paths from the project collection; hand the implementer [tdd](../tdd/SKILL.md) and the code-reviewer [code-review](../code-review/SKILL.md). Each agent reads its rules and relevant contracts before work; unreadable required sources block the affected work. Preserve configured roles, models and permissions, using the runtime's supported agent controls.
+In team execution, the main agent delegates implementation and repairs to a separate `implementer` subagent and review of the stable candidate to an independent `code-reviewer` subagent. The main agent must not take over implementation to save handoff time.
 
-Default to one implementer working through related tasks and one independent code-reviewer. Parallelize only when tasks can be independently implemented and verified within explicit write boundaries and there is a real benefit. Give parallel tasks exclusive ownership, isolate worktrees when needed, name an integration owner and honor dependencies. Each worktree has one writer at a time; explicitly hand back ownership before integration, main-agent edits or review. Use `oracle` only for a defined technical question, not as a routine stage.
+Use one `implementer` for related tasks in sequence by default. Parallelize only when tasks can be independently implemented and verified within exclusive write boundaries with real benefit; isolate worktrees when needed and name an integration owner. Each worktree has one writer at a time; explicitly transfer write ownership before integration, main-agent edits, or review.
 
-The implementer completes approved tasks under TDD and returns task results, actual checks and unproven scope. Non-behavior tasks use appropriate fact checks. The main agent checks completeness and updates tasks in the Change entry from evidence; it does not duplicate the implementer's complete test run merely to screen the handoff. Continue the same agent with deltas where useful, using asynchronous notifications rather than repeated polling.
+1. The `implementer` completes approved tasks under TDD (non-behavior tasks use fact checks) and hands off passing focused checks for that candidate before independent review. The main agent checks completeness against the issue criteria.
+2. Before independent review, the main agent merges affected long-term documents under [spec-writing](../spec-writing/SKILL.md), [design-writing](../design-writing/SKILL.md), and [prd-writing](../prd-writing/SKILL.md), updating affected README sections as needed. Keep undelivered targets distinct, resolve overlap with concurrent deliveries, and never narrow a contract to hide partial delivery. Do not edit a tree under active review.
+3. Launch independent review on the stable candidate. Start applicable final checks at the same time if they do not modify the candidate or compete with review for fixtures. Send implementation defects back to the same `implementer` for repair and affected validation, then return repairs to the same `code-reviewer` for focused rereview. An earlier focused review is allowed when useful; later document diffs also receive affected rereview.
+4. Continue while new evidence and a testable hypothesis support progress. Never downgrade a real defect because it is hard to fix. If a dispute requires a user decision, repair has no viable hypothesis, or independent review cannot be established, preserve findings and report the specific blocker.
 
-Complete when assigned results and required development evidence are available, integrated as needed, and write ownership has returned to the main agent. Unresolved gaps remain explicit.
+Complete review when assigned results and evidence are available, write ownership has returned to the main agent, no relevant implementation defect or contract blocker remains, and final long-term merge diffs have been reviewed.
 
-## 3. Merge Affected Long-term Documents
+## Accept and Close Out
 
-Compare approved materials, current effective decisions and implementation/evidence. Apply [spec-writing](../spec-writing/SKILL.md), [design-writing](../design-writing/SKILL.md) and [prd-writing](../prd-writing/SKILL.md) only to documents actually affected. The document contract owns merge timing and archival; the writing skills own how content is merged. Update affected README operations where required.
+Run the delivery's required final validation under [Validation Responsibilities](references/execution.md#validation-responsibilities). A failed or unavailable required check prevents acceptance. Reuse adequate development/review evidence for unchanged inputs instead of repeating full suites per role.
 
-Verify that the target, implementation, evidence and resulting current contract express the same delivery. Keep undelivered targets distinct and resolve overlap with intervening Changes. Partial delivery cannot become accepted by silently narrowing a contract. Ordinary implementation completion does not require a PRD completion entry.
+Acceptance requires agreement of delivered scope, independent review when required, applicable validation, and document synchronization. A `code-reviewer` conclusion is not acceptance or publishing authority. Record the candidate, results and limitations under [Current Reporting](#current-reporting).
 
-This step normally precedes independent review so one review includes implementation and merged documents. Earlier implementation review is allowed when useful; send any subsequent document diffs to the same code-reviewer for focused review in §4. Do not edit a tree under active review.
+Before reporting closeout, the main agent applies the [handoff check](../workflow-bootstrap/SKILL.md#before-handoff) and [issue closeout rules](../workflow-bootstrap/SKILL.md#close-the-issue). Route any resulting document changes through focused review.
 
-Complete when required long-term content is faithfully merged and ready for review, or remaining merge obligations are explicitly assigned for the later focused review.
+Local commits follow applicable policy; push, PR, deployment, and destructive cleanup retain their own authorization. Preserve evidence and in-progress work on failure; do not fall back to self-implementation without matching authorization.
 
-## 4. Independent Review and Repairs
+## Runtime Controls
 
-Launch the `code-reviewer` with a stable candidate, fixed comparison baseline, complete delivery changes, approved target/current contracts and evidence as claims. Follow the handoff's [context boundaries](references/execution.md#context-boundaries) for fresh first-review context and read-only access. The code-review skill owns contract/standards judgments, finding evidence and disposition; this workflow owns routing and completion.
+Use the runtime's subagent mechanism to create an agent for the required role, supplying its responsibilities, applicable skills, and [focused handoff](references/execution.md). A matching configured role may be used when available, but is not required. Do not install plugins or alter user role/model configuration as preflight.
 
-Send implementation defects to the implementer for repair and affected validation. The main agent resolves missing evidence and refers consequential product/contract/design changes under the document contract; local choices stay with the implementer. Reuse the code-reviewer for repair and later document diffs while retaining the original delivery scope. Recheck affected conclusions when inputs change, without restarting a full review solely for faithful document merging.
+Use the host's authorized configuration. Map the reviewer responsibility to the installed `code-reviewer` role or the project's documented equivalent. Do not change model, permissions or context settings to work around a missing capability.
 
-Continue while new evidence and a testable hypothesis support progress. When a dispute requires a user decision or repair has no viable next hypothesis, preserve the findings and report the specific blocker under execution handoff; no fixed round count decides this. Never downgrade a real defect because it is difficult to fix. If independent review cannot be established, report that gate unresolved rather than claiming it passed.
+A role name or prompt does not prove the effective model, tools, permissions, or context isolation. Verify task-required controls through the runtime. If a required control cannot be satisfied, report the exact capability gap and leave the affected gate unresolved.
 
-Complete when no relevant implementation defect, contract blocker or required evidence gap remains and the final long-term merge diffs have been reviewed. A code-reviewer conclusion is not acceptance or publishing authority.
+## Current Reporting
 
-## 5. Final Validation and Closeout
+Maintain one current user-facing conclusion in the PR (or the candidate handoff before PR creation): delivered scope, candidate identity, applicable checks and results, limitations or approved exceptions, and evidence pointers. Keep detailed logs, failures, and repair chronology in runtime artifacts. Label machine-local temporary evidence as local.
 
-Run the delivery's required final validation under [validation responsibilities](references/execution.md#validation-responsibilities). Reuse adequate development/review evidence for what it proves; do not repeat full suites per role without a changed input, concrete doubt or explicit project requirement. Required checks retain their owner and scope; a failed or unavailable required check prevents acceptance.
+Reflect actual current dispositions when prior findings are superseded. Where orchestration tooling exposes structured results, derive pass/fail branches from actual outcomes rather than hardcoded empty lists or stale reports. Notify meaningful progress, findings, and blockers without presenting running work as complete; ask the user only for unresolved decisions that change the next action.
 
-Once delivered scope, review, required validation and document merging agree, complete the short delivery conclusion and archival under the document contract. Check affected references and final content, then report the final entry path, actual results, proof limits and remaining approved exceptions. Keep detailed logs and source identity in existing evidence, not new reports or the Change narrative.
-
-Complete only after acceptance closeout succeeds. Local commits follow applicable policy; push, PR, deployment and destructive cleanup require their own authorization. Preserve evidence and in-progress work on failure; changing execution method after an agent/tool failure follows existing authorization, not an automatic fallback to self-implementation.
-
-For optional maintenance walkthroughs and attribution, see [scenarios](references/scenarios.md) and [sources](references/sources.md); neither is a default execution prerequisite.
+For optional maintenance trials see [scenarios](references/scenarios.md); for attribution see [sources](references/sources.md).
