@@ -1,37 +1,39 @@
-# 项目工作流接入
+# Project workflow profile
 
-先读项目入口和适用的目录级规则，再按 `.agents/skills/workflow-bootstrap/SKILL.md` 执行。下列各项记录项目事实，优先链接原文。未登记不代表没有约束或已经授权；按任务查看仓库实际文件，无法确认时说明缺口。
+Read the project's entry instructions and any applicable directory-level rules first. Then follow `.agents/skills/workflow-bootstrap/SKILL.md`.
 
-## 项目与文档
+Record project facts below, linking to authoritative sources where possible. A missing entry neither removes a constraint nor grants permission. Check the relevant project files for each task and flag anything you cannot confirm.
 
-| 事项 | 项目约定或权威位置 |
+## Project and documentation
+
+| Topic | Project convention or source |
 | --- | --- |
-| 项目目标、目录、语言和技术栈 | 未登记 |
-| 产品需求、当前行为、设计、术语、ADR | 未登记 |
-| 风险与经验记录（如有） | 未登记 |
-| Issue 平台、模板、类型、标签与指派规则 | 未登记 |
-| PR 模板、验证证据与合并条件 | 未登记 |
+| Project goals, directory layout, documentation language, and technology stack | Not recorded |
+| Product requirements, current behavior, design, glossary, and ADRs | Not recorded |
+| Risks and lessons learned, if tracked | Not recorded |
+| Issue tracker, templates, types, labels, and assignment rules | Not recorded |
+| PR template, verification evidence, and merge criteria | Not recorded |
 
-## 验证
+## Verification
 
-记录实际命令、工作目录、前置条件和必跑范围；不在这里保存凭据。
+Record actual commands, working directories, prerequisites, and required coverage. Do not store credentials here.
 
-| 用途 | 入口与前置条件 |
+| Purpose | Commands and prerequisites |
 | --- | --- |
-| 格式化、静态检查和普通测试 | 未登记 |
-| 集成测试、真实边界及完整验收 | 未登记 |
+| Formatting, static checks, and routine tests | Not recorded |
+| Integration tests, checks against real dependencies, and full acceptance tests | Not recorded |
 
-## 授权与运行环境
+## Permissions and runtime
 
-| 事项 | 项目规定 |
+| Topic | Project rules or verified capabilities |
 | --- | --- |
-| 负责人、决策与人工验收要求 | 未登记 |
-| 关联任务系统（如有）、状态同步与关闭条件 | 未登记 |
-| 分支、提交、推送、PR、部署及破坏性操作 | 未登记 |
-| 委派授权与限制 | 未登记 |
-| 当前 harness 动态创建、续用子代理的能力 | 未验证 |
-| 独立评审的新上下文与只读保障 | 未验证 |
+| Owners, decision authority, and human acceptance requirements | Not recorded |
+| Secondary tracker (if any), status synchronization, and closure criteria | Not recorded |
+| Branches, commits, pushes, PRs, deployments, and destructive operations | Not recorded |
+| Delegation permissions and limits | Not recorded |
+| Current harness's ability to create and resume subagents on demand | Unverified |
+| Fresh context and read-only access for independent review | Unverified |
 
-## 项目专属约束
+## Project-specific constraints
 
-未登记。项目定制写在此处或项目原有规则中，不要修改分发的技能副本。
+Not recorded. Keep customizations here or in existing project rules. Do not edit installed copies of shared skills.

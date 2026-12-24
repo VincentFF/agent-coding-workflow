@@ -1,44 +1,48 @@
-# 从决策到验收
+# From decision to acceptance
 
-从 [workflow-bootstrap](../skills/workflow-bootstrap/SKILL.md) 进入。先查项目规则和原始依据，再决定需要哪些方法。讨论方案不等于授权修改文件，允许实现也不等于允许发布。
+Start with [workflow-bootstrap](../skills/workflow-bootstrap/SKILL.md). Check the project rules and original sources before choosing methods. Permission to discuss a plan does not authorize file changes. Permission to implement does not authorize publication.
 
-## 先明确验收结果
+## Define what counts as done
 
-功能和缺陷先查找对应 Issue。已有则复用，没有则按项目授权创建。开始或恢复工作时核对最新正文、验收条件和关联任务状态。若没有必需的 Issue 权限，提供草稿并说明阻塞，不以对话代替 Issue。
+For a feature or bug fix, find the matching issue first. Reuse it or, if none exists, create one under the project's rules and permissions. When starting or resuming work, check the latest issue body, acceptance criteria, and linked task status. If required issue access is missing, provide a draft and report the blocker. Do not start dependent work from a chat summary.
 
-对已有契约的缺陷，引用原条款，说明触发条件、实际结果和预期结果即可。若关键行为尚未决定，列出选项和后果，由负责人决定后再做依赖它的部分。不要把可在本地决定的实现细节升级为新的审批。
+For a bug covered by an existing contract, cite the relevant clause and state the trigger, actual result, and expected result. If a consequential behavior is undecided, explain the options and their consequences. Wait for the owner's decision before starting work that depends on it. Leave local implementation choices to the implementer.
 
-| 要回答的问题 | 记录位置 |
+| Question | Where to record the answer |
 | --- | --- |
-| 这次解决什么、边界是什么、如何判断完成？ | Issue 正文；链接实际批准依据 |
-| 用户需要什么，如何评价价值？ | PRD；可包含未交付需求 |
-| 当前系统在给定条件下保证什么？ | 当前 Spec；提议先留在 Issue 或其链接的方案中 |
-| 如何实现，谁拥有状态和依赖？ | Design；区分已实现结构和目标方向 |
-| 为什么做出难以逆转的选择？ | 必要时写 ADR；替换原决定时保留原理由 |
-| 哪个版本通过了哪些检查，还没证明什么？ | PR；创建前随候选交接，详细日志留在运行产物 |
+| What problem does this change solve, what is out of scope, and how will we know it is done? | Issue body, with links to actual approvals |
+| What do users need, and how will we measure the value of meeting that need? | Product requirements document (PRD), which may include undelivered requirements |
+| What does the system guarantee today under specific conditions? | Current Spec. Keep proposals in the issue or a linked proposal until delivery. |
+| How does the system work, and who owns state and dependencies? | Design, distinguishing implemented structure from intended changes |
+| Why did we make a decision that is costly to reverse? | An architecture decision record (ADR) when needed. Preserve the original rationale when superseding a decision. |
+| Which version passed which checks, and what remains unverified? | PR, or the candidate handoff before a PR exists. Keep detailed logs in run artifacts. |
 
-一个事实只在负责它的位置维护。若项目要求关联工单，双向链接并同步状态，不向工单复制决策、日志或证据。零星维护不用单独建 Issue。
+Maintain each fact in one place. If a secondary tracker is required, link both ways and synchronize status without copying decisions, logs, or evidence. Incidental maintenance needs no separate issue.
 
-## 选择执行方式
+## Choose the execution mode
 
-- **直接执行**：例如修正文案，或修复行为明确、范围局部、容易验证且没有团队触发条件的缺陷。主代理负责实现与验证。行为修复仍要先复现再修复。
-- **团队执行**：用户要求多代理、需要跨模块实质协调，或实质影响授权、外部副作用、持久化与恢复、超时、必需 CI 覆盖。主代理划定写入范围并负责最终验收；实现者提交开发证据；独立评审者基于固定基线和完整候选，只读核对契约与项目标准。修复后重验受影响部分。
-- **仅评审**：只安排独立评审，返回发现，不修复、不发布。单纯讨论不启动团队。
+- **Direct:** The main agent implements and verifies a mechanical edit or a localized change with clear behavior and straightforward checks, provided no team trigger applies. For a bug, reproduce the failure before fixing it.
+- **Team:** Use this mode when the user requests multiple agents, the work requires substantial coordination across modules, or the change materially affects authorization, external side effects, persistence or recovery, timeouts, or required CI coverage. The main agent assigns write boundaries and owns final acceptance. The implementer provides development evidence. An independent, read-only reviewer compares the complete candidate against a fixed baseline and checks both the contract and project standards. Recheck affected behavior after repairs.
+- **Review only:** Assign only an independent reviewer. Return findings without repairs or publication.
 
-## 按任务创建子代理
+Discussion alone does not start a team.
 
-`implementer`、`reviewer`、`oracle` 表示职责，不是宿主中必须存在的预设名称。主代理使用[当前 harness 的子代理能力](../skills/agent-workflow/SKILL.md#runtime-controls)，在需要时动态创建实例，传入任务范围、原始依据、技能绝对路径、权限边界和返回要求。直接执行和讨论不创建子代理。
+## Create subagents on demand
 
-团队执行先创建实现者，候选稳定后再创建独立评审者。后续修复和复审分别续用对应实例，只补充差异。仅评审时只创建评审者；确有独立技术问题时才按授权创建只读顾问。
+`implementer`, `reviewer`, and `oracle` describe responsibilities, not preregistered roles. The main agent uses the [current harness's subagent controls](../skills/agent-workflow/SKILL.md#runtime-controls) to create each subagent when needed. Supply the task scope, original sources, absolute skill paths, permission limits, and expected results. Direct work and discussion use no subagents.
 
-首次评审不得继承主代理或实现者的对话，必须保持只读。角色名或提示词不能替代实际的上下文与权限控制。缺少必需能力时报告阻塞，不改宿主配置，不把自查当成独立评审。
+For team work, start the implementer first. Once the candidate is stable, start a separate reviewer. Resume the same implementer for repairs and the same reviewer for follow-up review, sending only what changed. For review-only work, start just the reviewer. Use a read-only technical adviser only for a distinct technical question and only when authorized.
 
-## 让证据与承诺对应
+The reviewer must start with no inherited conversation from the main agent or implementer and remain read-only. A role name or prompt cannot enforce those controls. If the harness lacks a required capability, report the blocker. Do not change the harness configuration or pass off self-review as independent review.
 
-先确认检查使用的版本、环境和输入。模拟存储通过，只能证明模拟范围内的逻辑；若承诺真实事务回滚，就要在相应边界验证。实现、用例、运行器或依赖变动后重新评估受影响的证据，不让每个角色无条件重跑整套测试。
+## Match evidence to the guarantee
 
-主代理只把验证过的变化合入当前 Spec，保留并发交付新增的有效约束。恢复已有承诺通常无需修改 Spec。团队执行时，最终文档差异也要经过评审。仅当合并满足全部验收条件时才使用自动关闭语法（如 `Closes #42`）。仍需部署或人工验收时只关联。即使 Issue 被平台自动关闭，也要核对它和关联工单的实际状态；只重试未完成的操作。
+Identify the candidate version, environment, and inputs for each check. A test with simulated storage can verify application logic, but not the behavior of a real database. If the contract promises transaction rollback, verify it against a real transaction. When the implementation, test cases, runner, or dependencies change, reassess affected evidence instead of making every role rerun the entire suite.
 
-交接前对照计划与实际发现。若证据推翻原假设，且下次能识别同一风险，记录触发条件、具体检查和依据。回归测试或专项方法已覆盖时无需再写一份经验记录。
+The main agent merges only verified changes into the current Spec and preserves valid constraints added by concurrent work. Restoring an existing guarantee usually needs no Spec edit. In team mode, review the final documentation changes too.
 
-参见[实际产物示例](../examples/issue-to-pr/README.md)和[试跑场景](../skills/agent-workflow/references/scenarios.md)。
+Use a closing reference such as `Closes #42` only when merging satisfies every acceptance criterion. If deployment or human acceptance is pending, use an ordinary link. Even after automatic closure, check the actual state of the issue and any linked task. Retry only unfinished actions.
+
+Before handoff, compare the plan with what you learned. If evidence overturned an assumption and future contributors can recognize the same risk, record the trigger, specific check, and supporting evidence. Skip a separate lesson if a regression test or specialist method already covers it.
+
+See the [worked example](../examples/issue-to-pr/README.md) and [trial scenarios](../skills/agent-workflow/references/scenarios.md).

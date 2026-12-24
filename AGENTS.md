@@ -1,35 +1,35 @@
 # agent-coding-workflow
 
-本仓库维护通用 AI coding 工作流。它是**方法仓库**，不承载业务项目。
+This repository maintains a reusable AI coding workflow. It defines **methods**, not application behavior.
 
-## 开始工作前
+## Before you start
 
-1. 读 [README.md](README.md) 了解项目定位与技能分工。
-2. 修改技能或协议前，读 [docs/workflow.md](docs/workflow.md) 与 [docs/customization.md](docs/customization.md)。
-3. 修改安装行为前，读 [INSTALL.md](INSTALL.md) 和 [distribution.json](distribution.json)。
+1. Read [README.md](README.md) for the project's scope and the responsibilities of each skill.
+2. Before changing skills or workflow rules, read [docs/workflow.md](docs/workflow.md) and [docs/customization.md](docs/customization.md).
+3. Before changing installation behavior, read [INSTALL.md](INSTALL.md) and [distribution.json](distribution.json).
 
-## 本仓库的约束
+## Repository rules
 
-- `skills/` 是通用技能的唯一权威来源。业务项目的定制不写回这里。
-- 技能正文使用英文，以保持跨项目一致；说明类文档使用中文。
-- 不把模型、供应商、凭证、业务领域术语或特定测试框架写进通用技能。
-- 技能之间保持相对链接可用：移动或改名时同步修复引用。
-- 新增或修改技能后，确认 `distribution.json` 的 `skills` 列表与实际目录一致。
-- 子代理由当前 harness 按任务动态创建。工作流只定义职责、交接要求和必要的运行时控制，不分发角色配置，不要求预注册角色。
+- Treat `skills/` as the single source of truth for shared skills. Keep project-specific changes in the adopting project.
+- Write all repository content in English, including skills, documentation, templates, examples, and code comments.
+- Keep model and vendor choices, credentials, business terminology, and project-specific test frameworks out of shared skills.
+- Update relative links whenever you move or rename a skill.
+- After adding or changing a skill, check that the `skills` list in `distribution.json` matches the directories under `skills/`.
+- The current harness creates subagents on demand. Define responsibilities, handoff requirements, and necessary runtime controls only. Do not distribute role configurations or require preregistered roles.
 
-## 修改技能时的检查
+## Reviewing skill changes
 
-无法用脚本证明的东西不要假装验证过。至少人工确认：
+Report only what you verified. In addition to running the tests, check manually that:
 
-- 每个步骤仍有可判断的完成条件。
-- 没有把项目专属假设写成通用要求。
-- 修改后 `distribution.json`、`INSTALL.md`、`README.md` 的描述仍一致。
-- 相对链接可达。
+- Each step has a clear completion criterion.
+- No project-specific assumption has become a general requirement.
+- `distribution.json`, `INSTALL.md`, and `README.md` still agree.
+- Relative links resolve.
 
-## 发布
+## Releases
 
-版本记录在 [CHANGELOG.md](CHANGELOG.md)。采用方通过固定版本安装。改变安装布局、技能名称或交付状态语义时，需要在 CHANGELOG 中说明升级影响。
+Record versions in [CHANGELOG.md](CHANGELOG.md). Adopting projects install pinned versions. Explain the upgrade impact of any change to the installation layout, skill names, or the meaning of delivery states.
 
-## 不做什么
+## Out of scope
 
-不在本仓库引入业务实现、CI 流水线、部署配置或示例项目之外的应用代码。示例只用于说明工作流产物形态。
+Do not add business logic, CI pipelines, deployment configuration, or application code outside examples. Use examples only to illustrate workflow artifacts.

@@ -92,7 +92,15 @@ class InstallTests(unittest.TestCase):
                                                    if p.is_dir()])
         for skill in MANIFEST["skills"]:
             self.assertIn(f"\nname: {skill}\n", (root / skill / "SKILL.md").read_text())
-        for doc in root.rglob("*.md"):
+        self.assert_relative_links(root, root.rglob("*.md"))
+
+    def test_repository_documentation_links(self):
+        self.assert_relative_links(ROOT, ROOT.glob("*.md"))
+        for folder in ("docs", "examples", "templates"):
+            self.assert_relative_links(ROOT, (ROOT / folder).rglob("*.md"))
+
+    def assert_relative_links(self, root, documents):
+        for doc in documents:
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
                 if "://" in link:
                     continue

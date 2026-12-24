@@ -1,54 +1,46 @@
-# 采用与定制
+# Adopting and customizing the workflow
 
-## 采用一个项目
+## Set up a project
 
-1. 把仓库地址和固定提交交给 AI，要求按 [安装说明](../INSTALL.md) 操作。
-2. AI 调查项目现有规则、文档位置和验证入口，向你确认无法判断的部分。
-3. 它分发技能、生成 `.agents/project-workflow.md`、在入口文件合并受控区块。
-4. 它报告实际改动与无法确认项。
+1. Give the agent the workflow repository URL and a trusted commit ID. Ask it to follow [INSTALL.md](../INSTALL.md).
+2. Have it check existing project rules, document locations, and verification commands. Confirm anything it cannot determine from the project.
+3. The agent installs the skills, creates the project profile at `.agents/project-workflow.md`, and appends the managed block to the project's agent instructions.
+4. Ask it to report what changed and what it could not verify.
 
-也可先用[快速安装命令](../README.md#快速接入)分发文件，再填写项目事实。首次采用后，先用小任务验证入口和执行方式。
+You can also run the [quick start commands](../README.md#quick-start) yourself, then fill in the profile. Try a small task to check that the agent follows the entry instructions and selects the right execution mode.
 
-## 定制边界
+## Where to make changes
 
-定制分三类，处理方式不同：
-
-| 想改的内容 | 应该改哪里 |
+| What needs to change? | Where to change it |
 | --- | --- |
-| 通用方法本身有问题（步骤、完成条件、调用关系） | 上游仓库；避免在项目里分叉 |
-| 项目约定（文档位置、验证命令、授权规则） | `.agents/project-workflow.md` |
-| 项目额外规则（额外审查、特殊发布流程） | 项目自己的 `AGENTS.md` 区块外，或 `project-workflow.md` 的"项目专属约束" |
+| A shared method, such as a step, completion criterion, or rule for selecting another skill | This upstream repository, rather than a project-specific fork |
+| Project conventions, such as document locations, verification commands, or permissions | `.agents/project-workflow.md` |
+| Additional project rules, such as an extra review or special release procedure | The project's `AGENTS.md` outside the managed block, or [Project-specific constraints](../templates/project-workflow.md#project-specific-constraints) in the project profile |
 
-不要为了适配某个项目去修改技能正文。对分发副本的修改会导致安装核对失败。
+Do not edit installed skills to fit a project. Changes to managed copies will cause the installer verification to fail.
 
-## 接入现有跟踪方式
+## Work with existing trackers
 
-- 已有 Issue 和 PR 模板时沿用原模板。只将工作流中的决策、验收和证据要求映射到对应位置，不覆盖现有文件。
-- Issue 和 PR 可使用项目实际的平台。新 GitHub 项目可选择 `--github-templates` 一并生成模板。
-- 如需关联任务，记录项目实际要求的父任务、指派规则、双向链接和状态流转。关联任务只同步引用与状态，不镜像决策和验证记录。
+Use the project's issue and PR platforms. Keep existing templates and map decisions, acceptance criteria, and evidence to their sections. New GitHub projects without templates can opt in with `--github-templates`.
 
-## 不纳入工作流项目的内容
+If the project also requires a linked task, record its parent task, assignment rules, two-way links, and status transitions. Synchronize only references and status. Keep decisions in the issue and verification evidence in the PR.
 
-以下内容按项目自身需要决定，不属于通用工作流：
+## What the project decides
 
-- 具体模型或供应商选择。
-- 项目特有的测试框架和门禁。
-- 业务领域术语。
-- 部署与发布流程。
-- 内部合规或审计要求。
+The workflow defines methods and responsibilities. The project chooses its models and providers, test frameworks and required checks, domain terminology, deployment and release procedures, and internal compliance or audit requirements.
 
-通用工作流只约束**方法与职责边界**，不替项目规定技术选型和业务规则。
+### Documentation language
 
-## 多语言与多环境
+This repository uses English throughout. Adopting projects keep their own documentation language as specified in the project profile or established by project conventions. They do not need to translate existing documents or rewrite the shared skills.
 
-技能用英文写作以保持跨项目一致；项目自己的文档语言由 `project-workflow.md` 与项目原有习惯决定。工作流不要求把项目文档翻译成英文，也不要求在通用技能中混入项目语言。
+### Runtime environments
 
-不同运行环境共用 `.agents/skills/`。工作流不分发代理配置。主代理在委派时按[运行时控制](../skills/agent-workflow/SKILL.md#runtime-controls)检查当前 harness 的能力；一个环境通过验证不代表另一个也具备相同能力。
+All harnesses use the same `.agents/skills/` directory. The workflow does not install agent configurations. Before delegating, the main agent checks the current harness against the [runtime controls](../skills/agent-workflow/SKILL.md#runtime-controls). Verifying one harness does not establish what another can do.
 
-## 专项技能与项目技术栈
+### Technology stack
 
-通用技能中包含 Go、PostgreSQL、数据库迁移等专项方法，但**通用技能不锁定项目具体工具**：
+Specialist skills provide methods without requiring particular tools. For example:
 
-- 项目使用 Atlas、goose、golang-migrate 或 Flyway，写在 `project-workflow.md` 中，技能遵循项目实际契约。
-- 项目使用特定的 LLM 供应商或 SDK，配置与代码归项目所有，通用技能提供 token 计量、预算与缓存比较方法。
-- 不需要某项技术栈的项目（例如纯 Python 或前端项目），在任务匹配时自然不会加载对应专项技能（如 `golang-patterns`）。
+- If the project uses Atlas, goose, golang-migrate, or Flyway, name it in the profile. Follow the project's actual migration rules.
+- The project owns its LLM provider configuration and SDK integration. Shared skills explain how to measure token usage, set budgets, and compare caching strategies.
+- A Python or frontend task with no Go component does not need `golang-patterns`. Load specialist skills only when the task calls for them.

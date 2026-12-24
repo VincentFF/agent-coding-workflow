@@ -1,36 +1,36 @@
-# 示例：请求正文超限
+# Example: enforcing a request body limit
 
-下面是虚构项目的 Issue 和 PR 摘要，用于示范证据的写法，并非本仓库的测试结果。
+These issue and PR excerpts illustrate how to report evidence in a fictional project. They are not test results from this repository.
 
-## Issue：超限请求应返回 413
+## Issue #42: return 413 for oversized requests
 
-**问题与目标**：当前接口有时把超限请求当成短读。客户端需要知道是应减小正文还是重新发送。
+**Problem and goal:** The endpoint sometimes reports an oversized body as an incomplete read. Clients need to know whether to send a smaller body or retry the same request.
 
-**决定与边界**：沿用项目约定的上限 N 字节。认证仍先于读取正文。超限返回 413，不保存截断内容；正文不完整仍返回 400。不改变正常保存与确认逻辑。
+**Decision and boundaries:** Keep the existing limit of N bytes. Authenticate before reading the body. Return 413 for oversized bodies and never store truncated content. Continue returning 400 for incomplete bodies. Preserve normal writes and acknowledgments.
 
-**验收**：
+**Acceptance criteria:**
 
-- 认证成功且正文合法：N 字节正常写入一次，N+1 字节返回 413 且无新增记录。
-- 未声明长度的流式请求也受相同上限约束。未超限但读取中断时返回 400 且无新增记录。
-- 认证失败时不读取正文。验证读写顺序和真实存储结果，不能只检查响应码。
+- For an authenticated request with otherwise valid content, store a body of N bytes exactly once. Return 413 for N+1 bytes and create no record.
+- Apply the same limit to streamed requests with no declared length. If the read stops prematurely within the limit, return 400 and create no record.
+- Do not read the body if authentication fails. Verify the order of reads and writes and the actual stored data, not just response codes.
 
-## 如何执行
+## Execution
 
-这个决定涉及持久化边界，采用团队执行。实现者先复现超限被误判的问题，再逐个验证边界。主代理同步当前 Spec 中的接收规则。独立评审者从固定基线检查实现、测试和文档，确认流式请求没有绕过限制。
+The change affects what gets persisted, so it requires team execution. The implementer first reproduces the misclassification, then checks each boundary in turn. The main agent updates the request handling rules in the current Spec. An independent reviewer checks the implementation, tests, and documentation against a fixed baseline and confirms that streaming cannot bypass the limit.
 
-## PR：区分超限与短读
+## PR: distinguish oversized bodies from incomplete reads
 
-**关联**：示例 Issue #42。假设还需要部署验收，只引用，不使用自动关闭语法。
+**Related issue:** #42. Deployment acceptance is still pending, so the PR links to the issue without closing it on merge.
 
-**行为差异**：超限统一返回 413，短读仍返回 400。正常保存和认证优先顺序不变。
+**Delivered behavior:** Oversized bodies now consistently return 413. Incomplete reads still return 400. Normal writes and the order of authentication and body reads are unchanged.
 
-**验证**（示例候选 `abc1234`）：
+**Verification** for example candidate `abc1234`:
 
-| 检查 | 结果与限制 |
+| Check | Result and limitations |
 | --- | --- |
-| 本地 HTTP 服务与隔离数据库 | 定长、流式 N+1 均为 413；短读为 400；三种失败均无新增记录；合法 N 字节写入一次 |
-| 可观测读取次数的请求体 | 认证失败时读取次数为零；不证明网关行为 |
-| 独立评审 | 当前契约与项目标准分别通过 |
-| 线上网关 | 未验证；待部署验收 |
+| Local HTTP server with an isolated database | Requests with bodies of N+1 bytes returned 413 with or without a declared length. An incomplete read returned 400. None of the three failures created a record. A valid N-byte body was stored once. |
+| Request body with a read counter | The read count was zero when authentication failed. This does not establish gateway behavior. |
+| Independent review | The candidate passed both the contract and project standards checks. |
+| Production gateway | Unverified pending deployment acceptance. |
 
-如果原 Spec 已经明确规定上述所有结果，这就是恢复既有承诺，只需引用条款，不在 Spec 中追加修复历史。
+If the original Spec already guaranteed all these outcomes, the fix would simply restore that contract. Cite the existing clause instead of adding a repair history to the Spec.

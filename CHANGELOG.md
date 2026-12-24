@@ -1,15 +1,20 @@
-# 版本记录
+# Changelog
 
-## 0.4.0 — 由 harness 动态创建子代理
+## Unreleased
 
-- 主代理在委派时传入任务、职责、技能路径、权限和交接要求。实现者、评审者和技术顾问是职责，不是需要预注册的角色。无法建立独立只读评审时明确报告阻塞。
-- 移除运行环境适配器、预定义角色文件和安装时的环境选择。安装记录不再包含环境列表。新安装无需指定宿主，不管理或清理项目已有的角色配置。
+- All repository documentation, examples, and installation templates are now in English. New installations use English for the managed `AGENTS.md` block and the initial project profile. Adopting projects still choose their own documentation language.
+- Existing installations remain pinned. Use the original commit and options to verify an installation. The installer does not replace an existing entry block or translate a customized profile in place.
 
-## 0.3.0 — Issue 驱动的交付工作流
+## 0.4.0 — On-demand subagent creation
 
-本版替换原有工作流，不提供旧版兼容入口或迁移程序。采用方按 [INSTALL.md](INSTALL.md) 进行独立接入，不能直接覆盖已有定制。
+- The main agent supplies the task, responsibilities, skill paths, permissions, and handoff requirements when delegating. Implementer, reviewer, and technical adviser are responsibilities, not preregistered roles. If independent read-only review cannot be established, the agent reports a blocker.
+- Removed runtime adapters, predefined role files, and installation-time environment selection. The installation record no longer lists environments. New installations require no harness selection and do not manage or remove existing project role configurations.
 
-- `workflow-bootstrap` 是唯一交付入口。功能和缺陷从 Issue 开始，PR 记录验证证据，当前 Spec 只承载已交付保证。
-- 依据任务风险选择直接执行、团队执行或仅评审，区分实现、独立评审和最终验收。
-- 17 个技能按需读取，不向项目分发可执行工具。按需生成 GitHub Issue 和 PR 模板。
-- 新增固定提交的本地安装命令，默认预览。安装记录为 `.agents/workflow.lock.json`。重复核对不会覆盖项目规则或定制。
+## 0.3.0 — Issue-driven delivery
+
+This release replaces the previous workflow. It provides no legacy entry point or migration tool. Follow [INSTALL.md](INSTALL.md) for a separate installation rather than overwriting existing customizations.
+
+- `workflow-bootstrap` is the sole entry point for delivery. Features and bug fixes start with an issue. The PR records verification evidence. The current Spec contains only delivered guarantees.
+- Task risk determines whether to use direct, team, or review-only execution. Implementation, independent review, and final acceptance have distinct responsibilities.
+- Agents load the 17 skills on demand. The distribution includes no executable tools for the target project. GitHub issue and PR templates are optional.
+- The local installer uses a pinned commit and previews changes by default. It records the installation in `.agents/workflow.lock.json`. Repeat checks preserve project rules and customizations.

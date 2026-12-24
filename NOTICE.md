@@ -1,59 +1,55 @@
-# 来源与许可
+# Sources and licenses
 
-## 本项目的范围
+`agent-coding-workflow` combines adaptations of MIT-licensed skills and references with an original workflow for planning, delivery, review, and installation.
 
-`agent-coding-workflow` 由以下部分构成：
+## Upstream sources
 
-- 对上游 MIT 技能的改编，保留其方法与参考文件。
-- 本地新增的工作流设计：PRD/Spec/Design 三类写作技能、Issue 决策与 PR 验证、执行模式选择、当前 Spec 的同步规则、动态委派与安装协议。
+### mattpocock/skills
 
-## 上游来源
+The following skills adapt [mattpocock/skills](https://github.com/mattpocock/skills/tree/f3fc5632f401156837ee3872f14fe33ccf1024ea) at revision `f3fc5632f401156837ee3872f14fe33ccf1024ea` under the MIT license.
 
-部分技能改编自 [mattpocock/skills](https://github.com/mattpocock/skills)，参考修订 `f3fc5632f401156837ee3872f14fe33ccf1024ea`，采用 MIT 许可。
-
-| 本地技能 | 上游来源 |
+| Local skill | Upstream source |
 | --- | --- |
 | `workflow-bootstrap` | `to-spec`, `to-tickets` |
 | `agent-workflow` | `implement`, `implement-spec` |
-| `tdd` | `tdd` 及其 tests/mocking 参考 |
+| `tdd` | `tdd` and its testing and mocking references |
 | `code-review` | `code-review` |
-| `codebase-design` | `codebase-design` 及其参考 |
-| `domain-modeling` | `domain-modeling` 及 ADR/Glossary 格式 |
+| `codebase-design` | `codebase-design` and its references |
+| `domain-modeling` | `domain-modeling` and its ADR and glossary formats |
 | `grilling` | `grilling` |
 
-[工作流来源说明](skills/agent-workflow/references/sources.md) 记录各技能的具体保留方法与本地调整。上游 MIT 许可原文保存在 `skills/agent-workflow/references/UPSTREAM-LICENSE`。
-
+See the [workflow source notes](skills/agent-workflow/references/sources.md) for retained methods and local changes, and the [original MIT license](skills/agent-workflow/references/UPSTREAM-LICENSE).
 
 ### Everything Claude Code (ECC)
 
-另有七个专项技能与五个评审/恢复规程改编自 [affaan-m/ECC](https://github.com/affaan-m/ECC)，参考修订 `b38be6a7f6350964d59328b52f0624e1d1d552d1`，采用 MIT 许可。
+Seven specialist skills and five review and recovery references adapt [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/b38be6a7f6350964d59328b52f0624e1d1d552d1) at revision `b38be6a7f6350964d59328b52f0624e1d1d552d1` under the MIT license.
 
-| 本地技能 / 参考 | 上游来源 |
+| Local skill or reference | Upstream source |
 | --- | --- |
 | `golang-patterns` | `skills/golang-patterns/SKILL.md` |
 | `golang-testing` | `skills/golang-testing/SKILL.md` |
-| `postgres-patterns` | `skills/postgres-patterns/SKILL.md`（保留 Supabase team MIT 署名） |
+| `postgres-patterns` | `skills/postgres-patterns/SKILL.md` (Supabase team MIT attribution retained) |
 | `database-migrations` | `skills/database-migrations/SKILL.md` |
-| `error-handling` (含 Go & TypeScript 参考) | `skills/error-handling/SKILL.md` |
+| `error-handling` (including Go and TypeScript references) | `skills/error-handling/SKILL.md` |
 | `cost-aware-llm-pipeline` | `skills/cost-aware-llm-pipeline/SKILL.md` |
-| `prompt-caching-strategy` | `skills/prompt-caching-strategy/SKILL.md`（保留 cyberspace-cs 署名） |
+| `prompt-caching-strategy` | `skills/prompt-caching-strategy/SKILL.md` (cyberspace-cs attribution retained) |
 | `code-review/references/go-review.md` | `agents/go-reviewer.md` |
 | `code-review/references/silent-failures.md` | `agents/silent-failure-hunter.md` |
-| `code-review/references/postgres-review.md` | `agents/database-reviewer.md`（保留 Supabase team MIT 署名） |
-| `code-review/references/output-evaluation.md` | `agents/agent-evaluator.md` 与 `skills/agent-self-evaluation/` |
+| `code-review/references/postgres-review.md` | `agents/database-reviewer.md` (Supabase team MIT attribution retained) |
+| `code-review/references/output-evaluation.md` | `agents/agent-evaluator.md` and `skills/agent-self-evaluation/` |
 | `tdd/references/go-build-recovery.md` | `agents/go-build-resolver.md` |
 
-详细保留方法、本地改造与维护说明见 `skills/agent-workflow/references/ecc-sources.md`。上游 MIT 许可原文保存在 `skills/agent-workflow/references/ECC-UPSTREAM-LICENSE`。
+See the [ECC source notes](skills/agent-workflow/references/ecc-sources.md) for retained methods, local changes, and maintenance guidance, and the [original MIT license](skills/agent-workflow/references/ECC-UPSTREAM-LICENSE).
 
-## 本地设计
+## Original contributions
 
-以下内容为本项目原创，不来自上游：
+This project developed the following independently of the upstream sources:
 
-- `prd-writing`、`spec-writing`、`design-writing` 三个文档写作技能。
-- 提议行为与当前 Spec 的区分、交付后语义合并规则。
-- Issue 与 PR 的职责划分、按风险选择执行方式、交接经验检查。
-- 安装协议、分发清单、子代理交接规则与项目接入模板。
+- The `prd-writing`, `spec-writing`, and `design-writing` skills.
+- The distinction between proposed behavior and the current Spec, and the rules for merging delivered guarantees into the Spec.
+- The division of responsibilities between issues and PRs, risk-based execution modes, and the check for lessons learned before handoff.
+- The installation protocol, distribution manifest, subagent handoff rules, and project profile template.
 
-## 使用注意
+## Use in other projects
 
-本项目描述的是**工作方法**，不包含任何业务项目的专属规则、模型选择或凭证。采用方应保留自己的安全、授权与验证要求；安装过程不降低既有约束。
+This project describes working methods. It does not supply application-specific rules, model choices, or credentials. Adopting projects retain their own security, authorization, and verification requirements. Installation does not relax those requirements.
