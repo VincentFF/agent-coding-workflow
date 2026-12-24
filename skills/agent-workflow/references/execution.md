@@ -58,8 +58,7 @@ No quota reduces required checks. No role repeats full validation solely to demo
 | Issue | Main-agent action |
 | --- | --- |
 | Settled requirement violated | Send a defect to implementer; validate and review the repair |
-| Product goal/scope/tradeoff is missing | Coordinate the necessary product clarification without reopening settled requirements |
-| Target behavior is incomplete or conflicting | Resolve the issue decision and obtain required approval before dependent implementation |
+| Goal, scope or target behavior is missing or conflicting | Return the affected outcome to [issue refinement](../../issue-refinement/SKILL.md) before dependent work |
 | Consequential structure must change | Coordinate the affected design and required decision |
 | Local implementation choice | Leave it with implementer |
 | Delivery/acceptance scope changes | Update the issue decision and confirm affected scope; never hide partial delivery |

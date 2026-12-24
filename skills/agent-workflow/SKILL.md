@@ -20,6 +20,8 @@ Reading or editing this skill does not itself authorize delegation.
 
 Read the project intake, issue body (when tracked), acceptance criteria, actual approval and relevant current Spec, Design or ADR sections. Identify the changed and preserved guarantees and prerequisites. Do not infer authorization from an issue's existence. Apply [runtime controls](#runtime-controls) before launching any subagent and [execution handoff](references/execution.md) for skill paths, context isolation, evidence and recovery. For review only, skip implementation, document edits and acceptance; send the stable candidate to the reviewer and return its findings.
 
+Before assigning implementation or repairs, apply the [readiness check](../workflow-bootstrap/SKILL.md#check-issue-readiness) to the assigned outcome. If implementation or review exposes a consequential gap, preserve work and evidence, pause dependent changes and return the question to the main agent for refinement. On resumption, send the changed decision, scope and checks to affected roles; reassess evidence and review against the revised criteria.
+
 ## Implement and Review
 
 In team execution, the main agent delegates implementation and repairs to a separate `implementer` subagent and review of the stable candidate to an independent `reviewer` subagent. The main agent must not take over implementation to save handoff time.

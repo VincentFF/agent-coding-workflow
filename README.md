@@ -33,6 +33,7 @@ Follow [INSTALL.md](INSTALL.md) to complete the project profile, confirm delegat
 The managed block in `AGENTS.md` points to the project profile (`.agents/project-workflow.md`) and [workflow-bootstrap](skills/workflow-bootstrap/SKILL.md). Keep project conventions, commands, and permissions in the profile.
 
 - [workflow-bootstrap](skills/workflow-bootstrap/SKILL.md) guides decisions, selects the execution mode, and explains where to record evidence and what to check before handoff. Use the [issue outline](skills/workflow-bootstrap/references/issue.md) and [PR outline](skills/workflow-bootstrap/references/pull-request.md) as needed without replacing project templates.
+- [issue-refinement](skills/issue-refinement/SKILL.md) helps when the issue leaves the intended result or acceptance unclear. The agent checks existing evidence first and asks the owner only about decisions that still matter. A short bug report backed by the Spec can go straight to implementation when authorized.
 - [agent-workflow](skills/agent-workflow/SKILL.md) coordinates team handoffs, independent review, repairs, and acceptance. [tdd](skills/tdd/SKILL.md) verifies one behavior at a time. [code-review](skills/code-review/SKILL.md) reports contract compliance and project standards separately.
 - [prd-writing](skills/prd-writing/SKILL.md), [spec-writing](skills/spec-writing/SKILL.md), and [design-writing](skills/design-writing/SKILL.md) cover product requirements, observable behavior, and technical design. Use [grilling](skills/grilling/SKILL.md), [domain-modeling](skills/domain-modeling/SKILL.md), and [codebase-design](skills/codebase-design/SKILL.md) when needed. Not every change needs a full set of documents.
 - The [task-specific methods](skills/agent-workflow/references/task-methods.md) cover Go, PostgreSQL, migrations, error handling, model costs, and prompt caching. Use only the methods relevant to the project and task.
@@ -41,7 +42,7 @@ See the [workflow guide](docs/workflow.md), [customization guide](docs/customiza
 
 ## Maintenance
 
-The [distribution manifest](distribution.json) lists 17 skills and the optional GitHub templates. The installer records each installation in the target project's `.agents/workflow.lock.json`. See the [changelog](CHANGELOG.md) for upgrade notes and [NOTICE.md](NOTICE.md) for sources and licenses.
+The [distribution manifest](distribution.json) lists 18 skills and the optional GitHub templates. The installer records each installation in the target project's `.agents/workflow.lock.json`. See the [changelog](CHANGELOG.md) for upgrade notes and [NOTICE.md](NOTICE.md) for sources and licenses.
 
 ```bash
 python3 -B -m unittest discover -s tests -v

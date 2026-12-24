@@ -67,7 +67,13 @@ Use when maintaining the skill or running its first trial. Rule and path checks 
 | Required validation or human approval is incomplete | Keep delivery unaccepted and explain the blocker; optional suggestions may be deferred |
 | One line changes an authorization check | Use team execution even if the patch is small; missing isolation blocks independent review |
 | A review-only request identifies a fix | Launch the independent reviewer only; return findings without edits |
-| A necessary product choice is open | Explain options and consequences; defer only the dependent work until decided |
+| “Improve export speed” with no target or acceptance case | Check existing evidence first. If still ambiguous, ask which delay matters with options and a recommendation. Do not invent a target or start coding |
+| A short bug report identifies a trigger, failure and binding Spec clause | Skip refinement when these establish the outcome. Use the existing implementation request; no template rewrite or second approval |
+| “Refine this issue” with no request to implement | Update the issue only if permitted, otherwise return a draft. Stop even when all decisions are clear |
+| Several choices depend on the owner's first answer | Ask only currently answerable questions together. Reassess after each round. Do not reopen settled choices |
+| The owner clarifies an authorized fix and suggests a separate feature | Continue the fix without renewed approval. Confirm the extension before acting on it |
+| Markdown export is independently authorized and verifiable; PDF is undecided | Proceed with Markdown only. Keep PDF unresolved and the issue open |
+| A test during delivery exposes conflicting failure rules | Preserve evidence, pause dependent work and refine the conflicting rule. Update the handoff and affected checks before resuming |
 | A PR implements only the first part of a tracked delivery | Reference the issue without closing it; state the remaining acceptance work |
 | A missed failure case is fully covered by a new regression test | Prefer the verified test over duplicating a lesson |
 | Evidence shows a recurring check was missed and tests cannot capture it | Record trigger, check and evidence at the project's lessons location or in the handoff |
