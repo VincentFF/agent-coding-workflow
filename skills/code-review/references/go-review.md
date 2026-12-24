@@ -1,6 +1,6 @@
 # Go Review Perspective
 
-This reference provides a review checklist for the existing `code-reviewer` role when inspecting Go code. It is not an independent agent role or a separate workflow stage. Evaluate code against the fixed baseline and complete candidate scope, including configuration and tests.
+This reference provides a review checklist for the `reviewer` when inspecting Go code. It is not an independent agent role or a separate workflow stage. Evaluate code against the fixed baseline and complete candidate scope, including configuration and tests.
 
 1. **Call Chains and State:** Trace critical inputs and failure paths from entry points through services to persistence and external dependencies. Verify interfaces and lifecycles against [golang-patterns](../../golang-patterns/SKILL.md) and test adequacy against [golang-testing](../../golang-testing/SKILL.md).
 2. **Concurrency and Goroutine Lifecycle:** For every goroutine, verify creator, shared state ownership, cancellation propagation, blocking operations, error collection, and channel closure. Ensure worker pool limits and lock ordering are observed; passing the race detector does not prove deadlock or leak freedom.

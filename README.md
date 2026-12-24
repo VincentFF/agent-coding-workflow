@@ -1,78 +1,45 @@
 # agent-coding-workflow
 
-一套面向 AI coding agent 的可组合技能与交付工作流：从需求澄清、行为契约、技术设计，到交付规划、实现、独立评审和验收归档。
+把一套从决策、实现到验收的 AI 编程工作流接入现有项目。**Issue 记录要做什么，PR 记录如何验证，当前 Spec 只写已交付的保证。** 功能和缺陷先查找已有 Issue；没有就按项目规则创建。改错字等零星工作不必另开 Issue。
 
-工作流本身不绑定具体 coding agent。它通过 `adapters/` 接入 Codex、ZCode、pi 等运行环境，通过项目接入文件与目标项目的既有规则和文档约定合并。
+局部且验证清晰的改动可以直接执行；改变权限、持久化或外部副作用，即使只有一行，也要独立评审。工作流不绑定模型，不代替项目的授权、测试或发布规则。
 
-## 它解决什么问题
+## 快速接入
 
-AI 写代码时常见的问题不是不会写，而是：
+在目标项目中把下面这段交给 AI，替换工作流路径、固定提交即可：
 
-- 需求、设计、当前行为被混在一份文档里，越写越乱。
-- 计划批准了，实现却偏离或擅自缩小范围。
-- 自己检查自己，缺陷和证据缺口被放过。
-- 项目文档与代码不同步，旧方案长期残留在"现状"里。
+> 按 `/path/to/agent-coding-workflow/INSTALL.md`，将指定提交 `<完整 SHA>` 的工作流接入当前项目。核对 Issue 和 PR 的项目规则，保留已有模板，按项目文件填写接入信息，验证后报告差异。不要提交、推送或发布。
 
-这套工作流把职责拆开，并要求独立评审。
+也可以自行安装文件。先在本仓库检出并核对要采用的固定提交，在仓库根目录运行（Python 3.10+ 与 Git，无第三方依赖）：
 
-### 核心流程技能
-
-| 技能 | 负责 |
-| --- | --- |
-| `prd-writing` | 产品问题、范围、规则、验收与价值评估 |
-| `spec-writing` | 行为契约：Change 的目标 Spec 与应用当前 Spec |
-| `design-writing` | 技术结构；按需调用领域建模与代码结构设计 |
-| `change-planning` | 组织一次交付：目标、材料集合、任务与验收 |
-| `agent-workflow` | 协调交付执行、独立评审、文档合并与归档 |
-| `tdd` | 红绿行为切片与测试边界 |
-| `code-review` | 只读独立评审，契约与标准两轴 |
-| `codebase-design` | 模块职责、接口、依赖与测试边界 |
-| `domain-modeling` | 概念澄清、术语与 ADR |
-| `grilling` | 单轮聚焦提问，收敛未决决定 |
-
-### 专项方法技能（按任务需要加载）
-
-通过 `skills/agent-workflow/references/task-methods.md` 任务导航按需匹配，避免整库载入上下文：
-
-| 技能 | 负责 |
-| --- | --- |
-| `golang-patterns` | Go 消费方接口、包边界、错误链、并发退出与资源释放 |
-| `golang-testing` | 最小有效 Go 测试（子测试、HTTP、fakes、golden、fuzz、benchmarks） |
-| `postgres-patterns` | PostgreSQL 查询计划、索引选择、约束不变量、锁顺序与连接池 |
-| `database-migrations` | PostgreSQL schema/数据迁移评估、锁与重写开销、批量回填与回滚安全 |
-| `error-handling` | 错误分类、cause 保留、异步观察、取消清理与重试边界（Go & TS 参考） |
-| `cost-aware-llm-pipeline` | LLM token 用量核算、重试开销、在途并发预算与模型选择权衡 |
-| `prompt-caching-strategy` | Prompt 缓存稳定前缀设计、provider usage 归一化与计费比较 |
-
-此外，在 `code-review/references/` 与 `tdd/references/` 中集成了 Go 审查、防静默吞错、PostgreSQL 审查、5 维表达质量评估与 Go 构建恢复等专项规程。
-
-## 使用方式
-
-不需要手动复制文件。把这个仓库地址和版本交给 AI，让它按 [INSTALL.md](INSTALL.md) 安装：
-
-> 按 `<repo>/INSTALL.md`，把 agent-coding-workflow `v0.2.0` 安装到当前项目。使用 Codex 和 ZCode，保留项目现有规则，完成后不要提交或推送。
-
-安装会分发技能、写入运行环境适配、生成项目接入文件，并在 `AGENTS.md` 中合并一小段入口区块。
-
-详细步骤见 [INSTALL.md](INSTALL.md)，工作原理见 [docs/workflow.md](docs/workflow.md)，项目定制边界见 [docs/customization.md](docs/customization.md)。
-
-## 仓库结构
-
-```text
-agent-coding-workflow/
-├── INSTALL.md                  # 给 AI 的安装、更新、卸载协议
-├── distribution.json           # 分发清单：装什么、装到哪、怎么合并
-├── skills/                     # 通用技能（唯一权威来源）
-├── adapters/                   # 运行环境适配（角色模板与能力说明）
-├── templates/                  # 项目接入文件模板
-├── docs/                       # 工作流说明、采用与定制
-└── examples/                   # 最小交付示例
+```bash
+project=/absolute/path/to/project
+pin=$(git rev-parse HEAD)
+python3 scripts/install.py "$project" --commit "$pin"
+# 核对预览，确认目标项目允许写入后执行
+python3 scripts/install.py "$project" --commit "$pin" --apply
 ```
 
-## 版本与升级
+- 无需指定运行环境。主代理在执行时通过当前 harness [动态创建子代理](skills/agent-workflow/SKILL.md#runtime-controls)，不依赖预定义角色。
+- 新项目要生成 GitHub Issue 和 PR 模板，在预览和写入命令中都加 `--github-templates`。已有模板的项目直接沿用，不加此选项。
+- 安装后按 [INSTALL.md](INSTALL.md) 补齐项目事实，确认委派权限，再用一个小任务试跑。脚本只处理首次安装和相同安装的核对；发现冲突即停止。
 
-发布使用语义化版本。项目通过 `.agents/coding-playbook.lock.json` 记录已安装版本、来源提交和受管文件摘要，升级时据此判断哪些文件可安全更新、哪些有本地改动需要比较。
+## 接入后从哪里开始
 
-## 许可证与来源
+- `AGENTS.md` 的受控区块指向项目接入文件 `.agents/project-workflow.md` 和 [workflow-bootstrap](skills/workflow-bootstrap/SKILL.md)。项目约定、实际命令和授权留在项目中。
+- [workflow-bootstrap](skills/workflow-bootstrap/SKILL.md) 负责决策、执行模式、证据位置和交接检查。按需使用 [Issue 提纲](skills/workflow-bootstrap/references/issue.md) 和 [PR 提纲](skills/workflow-bootstrap/references/pull-request.md)，不改项目现有模板。
+- [agent-workflow](skills/agent-workflow/SKILL.md) 负责团队交接、独立评审、修复与验收。[tdd](skills/tdd/SKILL.md) 逐个验证行为，[code-review](skills/code-review/SKILL.md) 分别报告契约符合性和项目标准。
+- `prd-writing`、`spec-writing`、`design-writing` 分别处理产品、行为和技术设计。按需使用 `grilling`、`domain-modeling` 和 `codebase-design`，不要求每次生成整套文档。
+- [专项方法索引](skills/agent-workflow/references/task-methods.md) 按实际问题选择 Go、PostgreSQL、迁移、错误处理及模型调用成本和缓存方法，不要求采用这些技术栈。
 
-本项目包含对上游 MIT 技能的改编，来源与许可说明见 [NOTICE.md](NOTICE.md) 和各技能内的 `references/sources.md`。
+完整路径见[工作流说明](docs/workflow.md)，接入边界见[项目定制](docs/customization.md)，具体产物见[请求正文大小限制示例](examples/issue-to-pr/README.md)。
+
+## 维护
+
+[分发清单](distribution.json) 列出 17 个技能和可选的 GitHub 模板。安装记录保存在目标项目的 `.agents/workflow.lock.json`。版本与升级影响见 [CHANGELOG.md](CHANGELOG.md)，来源与许可见 [NOTICE.md](NOTICE.md)。
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+这些测试验证分发内容、入口链接、模板和安装行为，不能证明宿主实际加载了技能或完成了独立评审。

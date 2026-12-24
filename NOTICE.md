@@ -5,7 +5,7 @@
 `agent-coding-workflow` 由以下部分构成：
 
 - 对上游 MIT 技能的改编，保留其方法与参考文件。
-- 本地新增的工作流设计：PRD/Spec/Design 三类写作技能、交付材料集合与批准范围、目标 Spec 与当前 Spec 的区分及合并规则、目录式 Change、运行环境适配、安装协议。
+- 本地新增的工作流设计：PRD/Spec/Design 三类写作技能、Issue 决策与 PR 验证、执行模式选择、当前 Spec 的同步规则、动态委派与安装协议。
 
 ## 上游来源
 
@@ -13,7 +13,7 @@
 
 | 本地技能 | 上游来源 |
 | --- | --- |
-| `change-planning` | `to-spec`, `to-tickets` |
+| `workflow-bootstrap` | `to-spec`, `to-tickets` |
 | `agent-workflow` | `implement`, `implement-spec` |
 | `tdd` | `tdd` 及其 tests/mocking 参考 |
 | `code-review` | `code-review` |
@@ -21,7 +21,7 @@
 | `domain-modeling` | `domain-modeling` 及 ADR/Glossary 格式 |
 | `grilling` | `grilling` |
 
-各技能内的 `references/sources.md` 记录该技能的具体保留方法与本地调整。上游 MIT 许可原文保存在 `skills/agent-workflow/references/UPSTREAM-LICENSE`。
+[工作流来源说明](skills/agent-workflow/references/sources.md) 记录各技能的具体保留方法与本地调整。上游 MIT 许可原文保存在 `skills/agent-workflow/references/UPSTREAM-LICENSE`。
 
 
 ### Everything Claude Code (ECC)
@@ -50,10 +50,9 @@
 以下内容为本项目原创，不来自上游：
 
 - `prd-writing`、`spec-writing`、`design-writing` 三个文档写作技能。
-- 目标 Spec 与当前 Spec 的区分、交付后语义合并规则。
-- 交付目录（`change.md` 及可选配套材料）与材料集合批准。
-- 安装协议、分发清单、运行环境适配与项目接入模板。
-- 候选身份工具的用途边界（可选，不构成验收门槛）。
+- 提议行为与当前 Spec 的区分、交付后语义合并规则。
+- Issue 与 PR 的职责划分、按风险选择执行方式、交接经验检查。
+- 安装协议、分发清单、子代理交接规则与项目接入模板。
 
 ## 使用注意
 

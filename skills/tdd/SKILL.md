@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Behavior-driven red/green implementation rules for adding behavior, fixing bugs, or implementing approved Changes as an implementer.
+description: Behavior-driven red/green implementation rules for adding behavior, fixing bugs, or implementing an agreed issue.
 license: MIT
 ---
 
@@ -12,9 +12,9 @@ Test behavior through public interfaces, completing one red → green slice at a
 
 Use the approved plan's test interfaces, explaining detectable errors and limits of proof. Existing approval does not require repeated questions for each test. Refer missing test-boundary decisions affecting the contract or required interface changes to the main agent first.
 
-When a module interface itself needs design, use [design-writing](../design-writing/SKILL.md) to select the necessary analysis and return consequential choices to the main agent. Reading design references does not authorize changes to approved boundaries. Handle contract gaps, conflicts, and local implementation choices under the [document contract](../change-planning/references/document-contract.md).
+When a module interface itself needs design, use [design-writing](../design-writing/SKILL.md) to select the necessary analysis and return consequential choices to the main agent. Reading design references does not authorize changes to approved boundaries. Handle contract gaps, conflicts, and local implementation choices under the [workflow entry](../workflow-bootstrap/SKILL.md).
 
-Tests detect broken behavior and survive internal refactors. Use contract-derived expectations under the [acceptance basis](../change-planning/references/document-contract.md#acceptance-basis), not implementation-derived values. Read [test examples](tests.md) before tests and [mocking rules](mocking.md) for substitution. Keep runner/fixture repairs within scope and explain them; return changed expected semantics to the main agent.
+Tests detect broken behavior and survive internal refactors. Use contract-derived expectations from the issue and the current Spec, not implementation-derived values. Read [test examples](tests.md) before tests and [mocking rules](mocking.md) for substitution. Keep runner/fixture repairs within scope and explain them; return changed expected semantics to the main agent.
 
 ## Each Behavior Slice
 
@@ -24,7 +24,7 @@ Tests detect broken behavior and survive internal refactors. Use contract-derive
 
 Tests preserving existing behavior may stay green throughout; explain the regression they would detect instead of deliberately breaking fixtures to manufacture red. One test focuses on one behavior and may contain multiple assertions jointly describing it. Prioritize approved important scenarios rather than splitting assertions to increase test count.
 
-Documentation, configuration, and packaging tasks do not require red. Use mechanical validation or a short mapping of key facts to authoritative sources. Normative lists, versions, and identifiers need precise source locations; ordinary descriptions do not require sentence-by-sentence fact tables.
+Important invariants are checked at each affected public writer, reader or decoder, including alternate-entry bypasses, not only the normal path. Use mechanical validation or a short mapping of key facts to authoritative sources for behavior-preserving documentation, configuration, and packaging tasks. Normative lists, versions, and identifiers need precise source locations; ordinary descriptions do not require sentence-by-sentence fact tables.
 
 ## Task-specific Implementation Methods
 
@@ -32,10 +32,10 @@ For Go implementation, read [golang-patterns](../golang-patterns/SKILL.md) and, 
 
 ## Validation and Handoff
 
-Run focused tests/static checks and all checks assigned to the implementer. Follow [validation responsibilities](../agent-workflow/references/execution.md#validation-responsibilities) for final checks, source identity and reruns. Return task evidence and unproven scope concisely in the existing handoff; keep detailed logs in run artifacts. Neither reducing execution count nor filling a report justifies changing validation scope.
+Run focused tests/static checks and all checks assigned to the implementer. Follow [validation responsibilities](../agent-workflow/references/execution.md#validation-responsibilities) for check ownership, candidate identity and reruns. Return task evidence and unproven scope concisely in the existing handoff; keep detailed logs in runtime artifacts. Neither reducing execution count nor filling a report justifies changing validation scope.
 
-Distinguish implementation, behavior-test coverage, and verification at promised boundaries. Fakes prove only the logic they cover, not real process, network, or storage guarantees. Report a blocker if a required boundary cannot be verified; do not claim completion.
+Distinguish implementation, behavior-test coverage, and verification at promised boundaries. Fakes prove only the logic they cover, not real process, network, or storage guarantees. Report a blocker if a required boundary cannot be verified; do not claim completion. A required failure remains blocking unless an actual authorized scope or exception decision resolves it.
 
-Modify only assigned implementation, tests, and non-contract deliverables. Assigned README, example, or configuration tasks may follow their corresponding evidence rules. The main agent owns Change contracts, approval state, and long-term Spec/Design/ADR. Do not edit other lanes' files. Return evidence for the main agent to update authoritative task status. Redact detailed output and preserve it through review and handoff.
+Modify only assigned implementation, tests, and non-contract deliverables. Assigned README, example, or configuration tasks may follow their corresponding evidence rules. The main agent owns decision escalation and long-term Spec/Design/ADR. Do not edit other lanes' files. Return evidence for the main agent to update authoritative task status. Redact detailed output and preserve it through review and handoff.
 
 See [sources](../agent-workflow/references/sources.md).

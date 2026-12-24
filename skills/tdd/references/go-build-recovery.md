@@ -13,6 +13,6 @@ Use this reference when an `implementer` encounters Go compilation, `go vet`, li
 4. **Re-verify:** Re-run the original failing command until clean. Run package tests to ensure no regressions were introduced. Format only the modified files using project-configured tools. Never run repository-wide reformatting or unsolicited `go mod tidy` unless authorized.
 5. **Module Dependencies:** For dependency errors, use `go mod why -m` or `go mod verify`. Do not run automatic `go get -u`, wipe module caches, bypass checksums, or upgrade Go language versions without explicit authorization.
 
-Do not remove assertions, skip tests, or add unjustified `//nolint` directives to eliminate warnings. If an interface or contract change is unavoidable and exceeds the approved Change boundary, stop and report the blocker to the main agent.
+Do not remove assertions, skip tests, or add unjustified `//nolint` directives to eliminate warnings. If an interface or contract change is unavoidable and exceeds the approved scope, stop and report the blocker to the main agent.
 
 Adapted from ECC (MIT License). See [ECC sources](../../agent-workflow/references/ecc-sources.md).

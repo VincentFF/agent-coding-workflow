@@ -1,6 +1,6 @@
 # PostgreSQL Review Perspective
 
-Use this reference when reviewing SQL queries, schema definitions, migrations, permissions, connection pooling, or transactional locking. This is a review method for the existing `code-reviewer` role; read [postgres-patterns](../../postgres-patterns/SKILL.md) and [database-migrations](../../database-migrations/SKILL.md) as needed.
+Use this reference when reviewing SQL queries, schema definitions, migrations, permissions, connection pooling, or transactional locking. This is a review method for the `reviewer`; read [postgres-patterns](../../postgres-patterns/SKILL.md) and [database-migrations](../../database-migrations/SKILL.md) as needed.
 
 1. **Complete Data Path:** Trace inputs to query parameters, transaction operations, returned rows, and caller error classification. Check for SQL injection, null handling, duplicate keys, foreign key constraints, and credential exposure.
 2. **Concurrency Invariants:** For claim, lease renewal, and completion paths, trace concurrent interleavings, conditional updates, lock order, and affected rows. Using `SKIP LOCKED` does not automatically prove fairness, lease recovery, or isolation from abandoned workers. Do not hold transactions open across long external network calls.
