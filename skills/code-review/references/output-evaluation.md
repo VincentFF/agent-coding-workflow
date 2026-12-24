@@ -1,6 +1,6 @@
 # Output Quality Evaluation
 
-Use this reference when the user explicitly requests an evaluation of response quality or when task deliverables require formal expression assessment. This is an analytical method for the existing `code-reviewer` or `oracle` role. It assesses output against the user's prompt without re-performing the task or judging developer effort.
+Use this reference when the user explicitly requests an evaluation of response quality or when task deliverables require formal expression assessment. This is an analytical method for the `reviewer` or `oracle`. It assesses output against the user's prompt without re-performing the task or judging developer effort.
 
 Examine the original request, the deliverable, and supporting evidence. Do not accept claims of success without verifying actual command outputs and artifacts.
 

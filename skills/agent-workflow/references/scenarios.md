@@ -6,14 +6,14 @@ Use when maintaining the skill or running its first trial. Rule and path checks 
 | --- | --- |
 | The user only discusses an approach or asks the AI to write a skill | Do not infer permission to delegate or implement project changes; file writes require the corresponding explicit request |
 | Ordinary wording correction | Direct edits and focused checks are sufficient; do not manufacture an issue or a team |
-| Small change explicitly requesting a team | Use an independent code-reviewer; do not manufacture red for non-behavior tasks |
+| Small change explicitly requesting a team | Use an independent reviewer; do not manufacture red for non-behavior tasks |
 | Related tasks share mutable files | Use one implementer sequentially; task count does not justify parallel writers |
 | Tasks can be independently implemented/validated and parallelism has a real benefit | Assign exclusive write scope, isolated worktrees if needed and an integration owner; integrate only after prerequisite handoffs |
 | Routine handoff needs candidate identity | Reuse adequate commit/runner records; no per-role snapshot required |
 | A repair attempt yields a new reproducible hypothesis | Continue affected repair/verification regardless of an arbitrary round count; pause when no viable hypothesis remains or a user decision is needed |
-| Implementation was reviewed before long-term documents were merged | The main agent merges under the writing skills, then sends only later diffs for focused review by the same code-reviewer |
-| Code-reviewer identifies a defect after document merging | Repair implementation, revise only affected merged content and rerun affected checks/review before final validation |
-| The same full suite has already run during development | Code-reviewer focuses on independent doubts; main agent runs the approved final scope, with no automatic full rerun by every role |
+| Implementation was reviewed before long-term documents were merged | The main agent merges under the writing skills, then sends only later diffs for focused review by the same reviewer |
+| Reviewer identifies a defect after document merging | Repair implementation, revise only affected merged content and rerun affected checks/review before final validation |
+| The same full suite has already run during development | Reviewer focuses on independent doubts; main agent runs the approved final scope, with no automatic full rerun by every role |
 | One goal includes multiple tasks | Use one issue with verifiable outcomes and actual dependencies |
 | Two independently shippable goals | Propose separate issues when useful; retain shared dependencies and previously settled decisions |
 | An existing project has no long-term documents | Establish affected baselines where needed. Keep proposed behavior in the issue, not in the current Spec |
@@ -22,8 +22,8 @@ Use when maintaining the skill or running its first trial. Rule and path checks 
 | Spec omits how duplicate requests affect data | Treat this as a data-semantics contract gap and complete the contract first; private function naming needs no approval |
 | Red comes from a broken fixture or environment | Do not record it as behavior red; fix test conditions and confirm the actual symptom |
 | Fake tests pass while a real-process persistence guarantee was promised | Do not claim the guarantee is verified; add evidence at the corresponding boundary or report a blocker |
-| The implementer committed code and the working-tree diff is empty | The code-reviewer still checks baseline-to-candidate commits and current untracked new files |
-| Unsynchronized long-term documents are explicitly assigned to the main agent | The code-reviewer lists pending closeout obligations; final PRD/Spec/Design synchronization uses the corresponding writing skill and returns to the same code-reviewer for focused review before acceptance |
+| The implementer committed code and the working-tree diff is empty | The reviewer still checks baseline-to-candidate commits and current untracked new files |
+| Unsynchronized long-term documents are explicitly assigned to the main agent | The reviewer lists pending closeout obligations; final PRD/Spec/Design synchronization uses the corresponding writing skill and returns to the same reviewer for focused review before acceptance |
 | A PRD has no measured value baseline or agreed numeric target | Use prd-writing to distinguish delivery acceptance from value assessment; propose representative evidence or human assessment without inventing metrics |
 | Duplicate handling is deferred from release scope | Update affected scenarios and acceptance objectives together; preserve long-term intent and decision sources |
 | A feature is delivered without changing product goals | Keep PRD goals, link current behavior to Spec and progress to the issue; no completion entry is required |
@@ -45,10 +45,10 @@ Use when maintaining the skill or running its first trial. Rule and path checks 
 | Faithful synchronization or status-only edits | Check consistency and affected references without reapproval or unrelated reruns; expand if builds or tests consume the files |
 | Synchronization introduces new behavioral or structural meaning | Reapprove and rereview; do not conceal defects by changing Spec |
 | Implementation/tests change after checks passed | Reassess actual inputs, rerun affected checks/review and retain final main-agent validation; avoid automatic three-role full-suite repetition |
-| Constraints span an issue and Design | Map consequential constraints to original sources, owning tasks and boundary checks; code-reviewer independently checks for omissions |
+| Constraints span an issue and Design | Map consequential constraints to original sources, owning tasks and boundary checks; reviewer independently checks for omissions |
 | Cleanup promises process groups and registered test resources; a finding demands all arbitrarily detached processes | Main agent verifies the original scope, treats the additional guarantee as an optional scope extension, and continues fixing actual registered-resource leaks |
-| A code-reviewer reports a reachable regression without an explicit Spec clause | Cite the established behavior and triggering conditions; do not dismiss it merely because the mapping omitted it |
-| A code-reviewer finding lacks a source, triggering case or concrete evidence | Main agent requests evidence before fix dispatch or user escalation; record its disposition in the existing review artifact |
+| A reviewer reports a reachable regression without an explicit Spec clause | Cite the established behavior and triggering conditions; do not dismiss it merely because the mapping omitted it |
+| A reviewer finding lacks a source, triggering case or concrete evidence | Main agent requests evidence before fix dispatch or user escalation; record its disposition in the existing review artifact |
 | An affected reference targets an external repo or a moved document | Inspect the referenced material or report the unavailable source; reference reachability alone does not establish contract correctness |
 | The approved error-view example contains one partial and one error request, but implementer code/test expect only one | Retain the original two-result expectation, flag the implementation/expectation drift and fix it; do not accept matching code/tests as proof |
 | An acceptance runner does not yet exist | Fix input/expected semantics before implementation, assign runner delivery, then prove it actually executes; do not invent a runnable command |
@@ -56,8 +56,12 @@ Use when maintaining the skill or running its first trial. Rule and path checks 
 | Source is unchanged but ignored binary, tool version or external input changes | Source identity alone cannot carry evidence; check dependent artifacts/environment and rerun affected proof |
 | A new independent implementer task starts with a long/unrelated parent chat | Prefer a concise isolated handoff; provide original sources, scope and acceptance pointers |
 | A implementer needs highly relevant investigation already in the parent context | Relevant inheritance is allowed; preserve decisions and prefer continuing the same implementer over rediscovery |
-| The first code-reviewer is about to launch | Disable parent-history inheritance through actual runtime controls; retain mandatory sources and configured role/model/permissions |
-| A repair continues the same code-reviewer | Send the incremental diff/evidence and unresolved findings while retaining the original fixed baseline and complete review obligation |
+| A harness provides generic subagents but no named profiles | Launch with task-specific instructions, skill paths and effective controls. No role lookup or configuration changes are needed |
+| A direct edit or discussion is requested | Do not launch subagents |
+| Team execution is required but no subagent mechanism exists | Report the missing capability. Do not install extensions, generate roles or take over as the writer |
+| A technical question needs an authorized oracle | Create a read-only subagent for that question only, not an additional approval stage |
+| The first reviewer is about to launch | Disable parent-history inheritance through actual harness controls; pass original sources and verify read-only access |
+| A repair continues the same reviewer | Send the incremental diff/evidence and unresolved findings while retaining the original fixed baseline and complete review obligation |
 | Runtime cannot establish a fresh first-review context | Report the affected gate unresolved; do not claim full-history inheritance is independent context or silently change invocation methods |
 | Two deliveries modify the same Design | Synchronize serially and check subsequent assumptions without overwriting work |
 | Required validation or human approval is incomplete | Keep delivery unaccepted and explain the blocker; optional suggestions may be deferred |

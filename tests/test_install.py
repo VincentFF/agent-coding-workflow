@@ -24,13 +24,13 @@ class InstallTests(unittest.TestCase):
         tmp = TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.source = Path(tmp.name)
-        for name in ("skills", "adapters", "templates", "scripts"):
+        for name in ("skills", "templates", "scripts"):
             shutil.copytree(ROOT / name, cls.source / name,
                             ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
         shutil.copyfile(ROOT / "distribution.json", cls.source / "distribution.json")
         git = ["git", "-C", str(cls.source)]
         subprocess.run(git + ["init", "-q"], check=True)
-        subprocess.run(git + ["add", "--", "skills", "templates", "scripts", "adapters",
+        subprocess.run(git + ["add", "--", "skills", "templates", "scripts",
                               "distribution.json"], check=True)
         subprocess.run(git + ["-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
                               "-c", "commit.gpgSign=false", "commit", "-qm", "fixture"], check=True)
@@ -55,19 +55,19 @@ class InstallTests(unittest.TestCase):
     def test_preview_install_and_repeat(self):
         self.entry.write_bytes(b"# Local rules\r\nDo not publish.")
         local = self.entry.read_bytes()
-        opts = ["--adapter", "pi", "--adapter", "codex"]
         before = snapshot(self.project)
-        self.install(*opts)
+        self.install()
         self.assertEqual(snapshot(self.project), before)
-        self.install(*opts, "--apply")
+        self.install("--apply")
         self.assertTrue(self.entry.read_bytes().startswith(local))
         self.assertEqual(self.entry.read_text().count("agent-coding-workflow:begin"), 1)
         self.assertIn(".agents/skills/workflow-bootstrap/SKILL.md", self.entry.read_text())
-        self.assertFalse((self.project / ".zcode").exists())
-        self.assertTrue((self.project / ".pi/agents/code-reviewer.md").is_file())
-        self.assertTrue((self.project / ".codex/agents/implementer.toml").is_file())
+        self.assertCountEqual([p.name for p in self.project.iterdir()], ["AGENTS.md", ".agents"])
         self.assertFalse((self.project / ".agents/skills/tdd/untracked").exists())
         lock = json.loads((self.project / MANIFEST["lock"]["path"]).read_bytes())
+        self.assertNotIn("adapters", MANIFEST)
+        self.assertNotIn("adapters", lock)
+        self.assertTrue(all(path.startswith(".agents/skills/") for path in lock["files"]))
         self.assertEqual(lock["commit"], self.sha)
         self.assertEqual(lock["version"], MANIFEST["version"])
         self.assertCountEqual(lock, MANIFEST["lock"]["fields"])
@@ -79,7 +79,7 @@ class InstallTests(unittest.TestCase):
         (self.project / ".agents/project-workflow.md").write_text("Project-owned decisions")
         self.entry.write_bytes(self.entry.read_bytes() + b"\nMore local rules\n")
         before = snapshot(self.project)
-        self.install(*opts, "--apply")
+        self.install("--apply")
         self.assertEqual(snapshot(self.project), before)
 
     def test_portable_tree_and_links(self):
@@ -105,7 +105,7 @@ class InstallTests(unittest.TestCase):
                                            for h in headings], (doc, link))
 
     def test_conflicts_stop_before_writes(self):
-        for name in (".agents/skills/tdd/local.md", ".zcode/agents/oracle.md",
+        for name in (".agents/skills/tdd/local.md",
                      ".agents/project-workflow.md", ".agents/workflow.lock.json",
                      "AGENTS.md"):
             with self.subTest(name=name), TemporaryDirectory() as target:
@@ -114,7 +114,7 @@ class InstallTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("<!-- agent-coding-workflow:begin -->")
                 before = snapshot(self.project)
-                self.install("--adapter", "zcode", "--apply", ok=False)
+                self.install("--apply", ok=False)
                 self.assertEqual(snapshot(self.project), before)
 
     def test_existing_skills_and_tracker_templates_are_preserved(self):
@@ -162,15 +162,29 @@ class InstallTests(unittest.TestCase):
         self.assertIn("pull_request_template.md", result.stderr)
         self.assertEqual(snapshot(self.project), before)
 
-    def test_unknown_adapter_does_not_install(self):
-        self.install("--apply", "--adapter", "unknown", ok=False)
+    def test_harness_configuration_is_not_managed(self):
+        folders = [self.project / name for name in (".codex", ".pi", ".zcode")]
+        for folder in folders:
+            path = folder / "agents" / "reviewer.md"
+            path.parent.mkdir(parents=True)
+            path.write_text("project-owned")
+        before = [snapshot(folder) for folder in folders]
+        self.install("--apply", "--github-templates")
+        self.assertEqual([snapshot(folder) for folder in folders], before)
+        (folders[0] / "agents/reviewer.md").write_text("updated by project")
+        self.install("--apply", "--github-templates")
+        self.assertEqual((folders[0] / "agents/reviewer.md").read_text(), "updated by project")
+
+    def test_predefined_role_installation_is_not_an_option(self):
+        result = self.install("--apply", "--adapter", "pi", ok=False)
+        self.assertIn("unrecognized arguments", result.stderr)
         self.assertEqual(snapshot(self.project), {})
 
     def test_pin_and_local_edits_are_respected(self):
         self.install("--apply", ok=False, sha="0" * 40)
         self.assertEqual(snapshot(self.project), {})
-        self.install("--apply", "--adapter", "zcode")
-        (self.project / ".zcode/agents/oracle.md").write_text("custom role")
+        self.install("--apply")
+        (self.project / ".agents/skills/tdd/SKILL.md").write_text("custom skill")
         before = snapshot(self.project)
-        self.install("--apply", "--adapter", "zcode", ok=False)
+        self.install("--apply", ok=False)
         self.assertEqual(snapshot(self.project), before)

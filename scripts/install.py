@@ -19,7 +19,7 @@ def load(commit):
     if commit != git("rev-parse", "HEAD").decode().strip():
         raise ValueError("--commit must match the full commit ID of the workflow checkout")
     data = git("archive", "--format=tar", commit, "--", "distribution.json",
-               "skills", "templates", "adapters", "scripts/install.py")
+               "skills", "templates", "scripts/install.py")
     files = {}
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:
         for item in archive:
@@ -47,20 +47,16 @@ def destination(root, name):
     return path
 
 
-def collect(manifest, files, adapters):
-    trees = {f"skills/{name}/": f"{manifest['install']['skillsRoot']}/{name}/"
-             for name in manifest["skills"]}
-    for adapter in adapters:
-        if adapter not in manifest["adapters"]:
-            raise ValueError(f"Unknown adapter: {adapter}")
-        trees[f"adapters/{adapter}/agents/"] = manifest["adapters"][adapter]["roleDirectory"] + "/"
+def collect_skills(manifest, files):
     payload = {}
-    for source, dest in trees.items():
-        members = {path.removeprefix(source): content for path, content in files.items()
-                   if path.startswith(source)}
-        if not members or (source.startswith("skills/") and "SKILL.md" not in members):
+    for name in manifest["skills"]:
+        source = f"skills/{name}/"
+        target = f"{manifest['install']['skillsRoot']}/{name}/"
+        if source + "SKILL.md" not in files:
             raise ValueError(f"Incomplete distribution: {source}")
-        payload.update({dest + name: content for name, content in members.items()})
+        for path, content in files.items():
+            if path.startswith(source):
+                payload[target + path.removeprefix(source)] = content
     return payload
 
 
@@ -70,8 +66,7 @@ def install(args):
         raise ValueError("Choose a project directory outside the workflow checkout")
     manifest, files = load(args.commit)
     config = manifest["install"]
-    adapters = sorted(set(args.adapter))
-    payload = collect(manifest, files, adapters)
+    payload = collect_skills(manifest, files)
     if args.github_templates:
         for source, target in config["githubTemplates"].items():
             payload[target] = files[source]
@@ -85,7 +80,7 @@ def install(args):
     old.decode("utf-8")  # Refuse to append to a different encoding.
     record = {
         "repository": manifest["repository"], "version": manifest["version"],
-        "commit": args.commit, "adapters": adapters,
+        "commit": args.commit,
         "files": {name: hashlib.sha256(data).hexdigest() for name, data in payload.items()},
         "entryBlock": {"path": config["agentEntry"], "sha256": hashlib.sha256(block).hexdigest()},
     }
@@ -111,7 +106,7 @@ def install(args):
         if folder.exists() or folder.is_symlink():
             raise ValueError(f"Existing skill: {folder}")
 
-    print(f"{len(manifest['skills'])} skills; adapters: {', '.join(adapters) or 'none'}")
+    print(f"{len(manifest['skills'])} skills")
     if args.github_templates:
         print("GitHub templates:", ", ".join(config["githubTemplates"].values()))
     print(f"Create {len(managed)} managed files, {profile}, {lock}; append block to {entry}")
@@ -136,7 +131,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("target", type=Path, help="existing project root")
     parser.add_argument("--commit", required=True, help="trusted full workflow commit ID")
-    parser.add_argument("--adapter", action="append", default=[], help="repeat for each runtime")
     parser.add_argument("--github-templates", action="store_true",
                         help="also create the GitHub issue and PR templates")
     parser.add_argument("--apply", action="store_true", help="write files after preflight")

@@ -28,11 +28,11 @@ For a settled choice that constrains later work or is costly to reverse and whos
 
 Before editing, establish authorization and select the mode for the whole change. Reassess if scope grows. In versioned projects, inspect the branch, worktree, intended base and local branch rules. Never assume the default branch name. Preserve existing changes; clarify ambiguous ownership before editing.
 
-- **Review only:** use just the independent `code-reviewer` under [agent-workflow](../agent-workflow/SKILL.md) and return findings without repairs.
+- **Review only:** use just the independent `reviewer` under [agent-workflow](../agent-workflow/SKILL.md) and return findings without repairs.
 - **Team:** required for requested multi-agent work, substantial cross-module coordination, or material impact on authorization, external side effects, persistence/recovery, timeouts or required CI coverage. Even one line may qualify. Follow [agent-workflow](../agent-workflow/SKILL.md) through independent review and acceptance.
 - **Direct:** for mechanical edits, routine maintenance and localized changes with straightforward validation when no team trigger applies. The main agent implements and verifies. Use [TDD](../tdd/SKILL.md) for behavior changes and [validation responsibilities](../agent-workflow/references/execution.md#validation-responsibilities) for evidence. If the route is unclear, resolve it before writing.
 
-Use [task-specific methods](../agent-workflow/references/task-methods.md) only for the relevant stack and risk. An implementation request covers required roles only where delegation is permitted. If a required role, permission, isolation control or check is unavailable, report the blocker; do not silently replace independent review with self-review.
+For delegated work, the main agent [creates subagents dynamically through the harness](../agent-workflow/SKILL.md#runtime-controls). Direct execution and discussion start none. Use [task-specific methods](../agent-workflow/references/task-methods.md) only for the relevant stack and risk. An implementation request covers required roles only where delegation is permitted. If a required capability, permission, isolation control or check is unavailable, report the blocker; do not silently replace independent review with self-review.
 
 ## Verify in the PR
 

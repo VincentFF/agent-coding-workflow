@@ -1,7 +1,7 @@
 {
   "name": "agent-coding-workflow",
   "repository": "https://github.com/VincentFF/agent-coding-workflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "entry": "INSTALL.md",
   "install": {
     "skillsRoot": ".agents/skills",
@@ -22,7 +22,6 @@
       "repository",
       "version",
       "commit",
-      "adapters",
       "files",
       "entryBlock"
     ]
@@ -45,22 +44,5 @@
     "error-handling",
     "cost-aware-llm-pipeline",
     "prompt-caching-strategy"
-  ],
-  "adapters": {
-    "codex": {
-      "roleDirectory": ".codex/agents",
-      "format": "toml",
-      "isolation": "sandbox_mode = read-only for reviewer and oracle; workspace-write for implementer"
-    },
-    "zcode": {
-      "roleDirectory": ".zcode/agents",
-      "format": "markdown-frontmatter",
-      "isolation": "role instruction only; Bash tool is not a read-only sandbox"
-    },
-    "pi": {
-      "roleDirectory": ".pi/agents",
-      "format": "markdown-frontmatter",
-      "isolation": "role instruction plus defaultContext fresh for reviewer; Bash is not a read-only sandbox"
-    }
-  }
+  ]
 }

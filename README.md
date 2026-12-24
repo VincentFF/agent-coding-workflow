@@ -6,23 +6,23 @@
 
 ## 快速接入
 
-在目标项目中把下面这段交给 AI，替换工作流路径、固定提交和运行环境即可：
+在目标项目中把下面这段交给 AI，替换工作流路径、固定提交即可：
 
-> 按 `/path/to/agent-coding-workflow/INSTALL.md`，将指定提交 `<完整 SHA>` 的工作流接入当前项目，使用 pi。核对 Issue 和 PR 的项目规则，保留已有模板，按项目文件填写接入信息，验证后报告差异。不要提交、推送或发布。
+> 按 `/path/to/agent-coding-workflow/INSTALL.md`，将指定提交 `<完整 SHA>` 的工作流接入当前项目。核对 Issue 和 PR 的项目规则，保留已有模板，按项目文件填写接入信息，验证后报告差异。不要提交、推送或发布。
 
 也可以自行安装文件。先在本仓库检出并核对要采用的固定提交，在仓库根目录运行（Python 3.10+ 与 Git，无第三方依赖）：
 
 ```bash
 project=/absolute/path/to/project
 pin=$(git rev-parse HEAD)
-python3 scripts/install.py "$project" --commit "$pin" --adapter pi
+python3 scripts/install.py "$project" --commit "$pin"
 # 核对预览，确认目标项目允许写入后执行
-python3 scripts/install.py "$project" --commit "$pin" --adapter pi --apply
+python3 scripts/install.py "$project" --commit "$pin" --apply
 ```
 
-- `--adapter` 可重复指定 `codex`、`pi`、`zcode`，省略时不安装角色文件。
+- 无需指定运行环境。主代理在执行时通过当前 harness [动态创建子代理](skills/agent-workflow/SKILL.md#runtime-controls)，不依赖预定义角色。
 - 新项目要生成 GitHub Issue 和 PR 模板，在预览和写入命令中都加 `--github-templates`。已有模板的项目直接沿用，不加此选项。
-- 安装后按 [INSTALL.md](INSTALL.md) 补齐项目事实，确认角色权限，再用一个小任务试跑。脚本只处理首次安装和相同安装的核对；发现冲突即停止。
+- 安装后按 [INSTALL.md](INSTALL.md) 补齐项目事实，确认委派权限，再用一个小任务试跑。脚本只处理首次安装和相同安装的核对；发现冲突即停止。
 
 ## 接入后从哪里开始
 
@@ -36,7 +36,7 @@ python3 scripts/install.py "$project" --commit "$pin" --adapter pi --apply
 
 ## 维护
 
-[分发清单](distribution.json) 列出 17 个技能和运行环境目录。安装记录保存在目标项目的 `.agents/workflow.lock.json`。版本与升级影响见 [CHANGELOG.md](CHANGELOG.md)，来源与许可见 [NOTICE.md](NOTICE.md)。
+[分发清单](distribution.json) 列出 17 个技能和可选的 GitHub 模板。安装记录保存在目标项目的 `.agents/workflow.lock.json`。版本与升级影响见 [CHANGELOG.md](CHANGELOG.md)，来源与许可见 [NOTICE.md](NOTICE.md)。
 
 ```bash
 python3 -B -m unittest discover -s tests -v

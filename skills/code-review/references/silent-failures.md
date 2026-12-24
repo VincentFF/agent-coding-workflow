@@ -1,6 +1,6 @@
 # Silent Failure Review Perspective
 
-Use this reference when evaluating whether errors or failure states are obscured by success returns, default fallbacks, or unobserved logging. This is a review method for the existing `code-reviewer` role; findings are reported under [code-review](../SKILL.md).
+Use this reference when evaluating whether errors or failure states are obscured by success returns, default fallbacks, or unobserved logging. This is a review method for the `reviewer`; findings are reported under [code-review](../SKILL.md).
 
 1. **Locate Catch and Fallback Sites:** Identify `catch` blocks, discarded errors, blank identifier assignments (`_`), default return values, fallback handlers, background tasks, and transaction boundaries. Code matching is a starting point; read full execution branches to verify whether errors can occur and who observes them.
 2. **Trace Error Observation:** For each failure path, ask: Is the root cause preserved? Does the return value or status code still indicate success? Can callers distinguish "no data found" from "dependency failed"? Has an error log become an unmonitored dead end?
